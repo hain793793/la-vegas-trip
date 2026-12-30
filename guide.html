@@ -8,6 +8,10 @@
 <meta name="theme-color" content="#FFF7EE">
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="여행 이야기">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,6 +162,14 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
   margin: 16px 0 0; text-align: center; font-family: 'Plus Jakarta Sans', 'SUIT Variable', sans-serif;
   font-size: 12px; font-weight: 600; color: #B7A19C;
 }
+/* v13.9: subtle escape hatch at the very bottom — back to the app without installing */
+.foot-skip { margin: 10px 0 0; text-align: center; }
+.foot-skip a {
+  display: inline-block; padding: 8px 12px; min-height: 34px;
+  color: #A9969D; font-size: 11.5px; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.foot-skip a:active { color: var(--pink-deep); }
 
 /* ---------- toast ---------- */
 .toast {
@@ -402,7 +414,7 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
       <rect x="14" y="121" width="212" height="23" rx="9" fill="#FFFFFF" stroke="#EFE3E6"/>
       <circle cx="29" cy="132.5" r="8" fill="#FFF1C9"/>
       <text x="29" y="136" text-anchor="middle" font-size="9.5" font-weight="800" fill="#8A5A2B">2</text>
-      <text x="44" y="136" font-size="9.6" font-weight="700" fill="#5B4743">오른쪽 위 ⋮ 누르기</text>
+      <text x="44" y="136" font-size="9.6" font-weight="700" fill="#5B4743">오른쪽 아래 ⋮ 누르기</text>
     </g>
     <g>
       <rect x="14" y="148" width="212" height="23" rx="9" fill="#FFFFFF" stroke="#EFE3E6"/>
@@ -696,7 +708,7 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
   <!-- ============================ 갤럭시 ============================ -->
   <section class="panel" id="panel-galaxy" role="tabpanel" aria-labelledby="tab-galaxy" data-device="galaxy" hidden>
     <div class="panel-top"><h2>갤럭시·갤럭시 탭</h2><span class="os-pill">Chrome</span></div>
-    <p class="panel-sub">Chrome으로 열고 → 오른쪽 위 ⋮ → 앱 설치</p>
+    <p class="panel-sub">Chrome으로 열고 → 오른쪽 아래 ⋮ → 앱 설치<span class="step-note">예전 버전은 오른쪽 위 ⋮일 수 있어!</span></p>
     <ol class="steps">
 
       <li class="step">
@@ -732,12 +744,12 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
       </li>
 
       <li class="step">
-        <div class="step-head"><span class="step-num">2</span><h3>오른쪽 위 세로 점 3개(⋮) 누르기</h3></div>
+        <div class="step-head"><span class="step-num">2</span><h3>오른쪽 아래 세로 점 3개(⋮) 누르기</h3></div>
         <div class="mock">
-          <svg viewBox="0 0 400 196" role="img" aria-label="Chrome 오른쪽 위 세로 점 세 개 메뉴 버튼을 분홍 링으로 강조한 그림">
-            <!-- v13.7 Samsung Galaxy silhouette: sharper corners (rx 15 / 9) + tiny centered punch-hole camera -->
-            <rect x="12" y="6" width="376" height="184" rx="15" fill="#2C2326"/>
-            <rect x="21" y="14" width="358" height="168" rx="9" fill="#FFF7EE"/>
+          <svg viewBox="0 0 400 268" role="img" aria-label="갤럭시 Chrome 화면 그림 — 아래쪽 툴바의 오른쪽 끝에 있는 세로 점 세 개(⋮) 메뉴 버튼을 분홍 링과 [오른쪽 아래 ⋮] 말풍선으로 강조">
+            <!-- v13.9 Samsung Galaxy silhouette (rx 15 / 9) + tiny centered punch-hole camera; Chrome bottom toolbar: 🏠 ✨ + [8] ⋮ -->
+            <rect x="12" y="6" width="376" height="256" rx="15" fill="#2C2326"/>
+            <rect x="21" y="14" width="358" height="240" rx="9" fill="#FFF7EE"/>
             <circle cx="200" cy="25" r="4.2" fill="#1C1C1E"/>
             <text x="42" y="43" font-size="14" font-weight="700" fill="#36252A">9:41</text>
             <g fill="#36252A">
@@ -749,22 +761,46 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
             <rect x="322" y="28" width="22" height="11" rx="3" fill="none" stroke="#36252A" stroke-width="1.4"/>
             <rect x="324.2" y="30.2" width="14" height="6.2" rx="1.6" fill="#36252A"/>
             <rect x="347" y="32" width="2" height="3" rx="1" fill="#36252A"/>
-            <!-- Chrome omnibox -->
-            <rect x="30" y="56" width="244" height="44" rx="22" fill="#F2EEF0" stroke="#E4DADC"/>
-            <use href="#ico-lock" x="42" y="69" width="18" height="18" color="#36252A"/>
-            <text x="68" y="84" font-size="13.2" font-weight="600" fill="#36252A" textLength="198" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-vegas-trip</text>
-            <rect x="282" y="63" width="32" height="30" rx="7" fill="none" stroke="#36252A" stroke-width="2"/>
-            <text x="298" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="#36252A">12</text>
-            <!-- highlighted ⋮ -->
-            <circle cx="348" cy="78" r="25" fill="#FFE9F0" stroke="#D9688E" stroke-width="2.6"/>
-            <use href="#ico-dots-v" x="336" y="66" width="24" height="24" color="#B8436A"/>
-            <!-- callout -->
-            <rect x="206" y="116" width="160" height="32" rx="16" fill="#D9688E"/>
-            <path d="M340 116h16l-8-14z" fill="#D9688E"/>
-            <text x="286" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">세로 점 3개 (⋮)</text>
+            <!-- v13.9 Chrome top bar — matches the real Galaxy screen: ← [⚙ hain793793.github.io/la-veg…] share -->
+            <rect x="30" y="54" width="296" height="32" rx="16" fill="#F2EEF0" stroke="#E4DADC"/>
+            <use href="#ico-chev-left" x="39" y="62" width="16" height="16" color="#36252A"/>
+            <path d="M63 66.5h11M63 72.5h11" stroke="#36252A" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="67.5" cy="66.5" r="2" fill="#FFF7EE" stroke="#36252A" stroke-width="1.4"/>
+            <circle cx="70.5" cy="72.5" r="2" fill="#FFF7EE" stroke="#36252A" stroke-width="1.4"/>
+            <text x="82" y="74.5" font-size="12" font-weight="600" fill="#36252A" textLength="186" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-veg…</text>
+            <g fill="#36252A">
+              <circle cx="349" cy="64" r="2.8"/>
+              <circle cx="349" cy="78" r="2.8"/>
+              <circle cx="362" cy="71" r="2.8"/>
+            </g>
+            <g stroke="#36252A" stroke-width="1.8">
+              <line x1="351.2" y1="65.3" x2="359.8" y2="69.7"/>
+              <line x1="351.2" y1="76.7" x2="359.8" y2="72.3"/>
+            </g>
+            <!-- page preview: the picture guide itself (Chrome now opens guide.html first) -->
+            <rect x="44" y="94" width="312" height="60" rx="16" fill="#FFFFFF" stroke="#F1E4E7"/>
+            <image href="icon-192.png" x="187" y="97" width="24" height="24" clip-path="url(#clipAppIcon)"/>
+            <text x="200" y="134" text-anchor="middle" font-size="9" font-weight="700" fill="#D9688E">여행 이야기 · 설치 가이드북</text>
+            <text x="200" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="#36252A">홈 화면에 앱처럼 추가하는 방법</text>
+            <!-- callout bubble → bottom-right ⋮ (stays inside the Galaxy bezel: x 248~374 < 379) -->
+            <rect x="248" y="162" width="126" height="32" rx="16" fill="#D9688E"/>
+            <polygon points="332,194 354,194 343,213" fill="#D9688E"/>
+            <text x="311" y="182.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">오른쪽 아래 ⋮</text>
+            <!-- Chrome bottom toolbar: 🏠 · ✨ · + · [8] · ⋮ -->
+            <path d="M21 213 H379 V245 A9 9 0 0 1 370 254 H30 A9 9 0 0 1 21 245 Z" fill="#F4EFF1"/>
+            <line x1="21" y1="213" x2="379" y2="213" stroke="#E5DBDD"/>
+            <path d="M46 233.2 v-7.6 l11-9.3 11 9.3 v7.6 a1.7 1.7 0 0 1-1.7 1.7 H47.7 A1.7 1.7 0 0 1 46 233.2 Z" fill="none" stroke="#36252A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M128 223 c1.6 6.4 3.9 8.7 10.3 10.3 -6.4 1.6-8.7 3.9-10.3 10.3 -1.6-6.4-3.9-8.7-10.3-10.3 6.4-1.6 8.7-3.9 10.3-10.3 z" fill="#36252A"/>
+            <rect x="183" y="218" width="34" height="31" rx="10" fill="#FFFFFF" stroke="#E5DBDD"/>
+            <path d="M200 226v15M192.5 233.5h15" stroke="#36252A" stroke-width="1.9" stroke-linecap="round"/>
+            <rect x="258.5" y="223.5" width="27" height="20" rx="5.5" fill="none" stroke="#36252A" stroke-width="1.8"/>
+            <text x="272" y="238" text-anchor="middle" font-size="11.5" font-weight="800" fill="#36252A">8</text>
+            <!-- highlighted ⋮ (bottom right) -->
+            <circle cx="343" cy="233.5" r="17" fill="#FFE9F0" stroke="#D9688E" stroke-width="2.6"/>
+            <use href="#ico-dots-v" x="331" y="221.5" width="24" height="24" color="#B8436A"/>
           </svg>
         </div>
-        <p class="step-desc">Chrome 오른쪽 위에 있는 <b>⋮ 버튼</b>을 눌러!</p>
+        <p class="step-desc">Chrome <b>오른쪽 아래</b>에 있는 <b>⋮ 버튼</b>을 눌러! <span class="step-note">(주소창이 위에 있으면 오른쪽 위에 있을 수도 있어)</span></p>
       </li>
 
       <li class="step">
@@ -804,7 +840,7 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
             <text x="252" y="546" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">설치</text>
           </svg>
         </div>
-        <p class="step-desc">메뉴에서 <span class="hl">앱 설치</span>(또는 ‘홈 화면에 추가’ · ‘설치 및 바로가기 만들기’)를 누르고, 미피 아이콘과 ‘여행 이야기’를 확인한 뒤 <span class="hl">설치</span>를 누르면 끝!</p>
+        <p class="step-desc">메뉴에서 <span class="hl">앱 설치</span>(또는 ‘설치 및 바로가기 만들기’ · ‘홈 화면에 추가’)를 누르고, 미피 아이콘과 ‘여행 이야기’를 확인한 뒤 <span class="hl">설치</span>를 누르면 끝!<span class="step-note">최신 Chrome은 메뉴에 ‘설치 및 바로가기 만들기’로 보이고 → ‘설치’를 누르면 돼!</span></p>
       </li>
     </ol>
     <p class="panel-note">💡 삼성 인터넷(기본 앱)은 아래 ≡(또는 ⋮) → 현재 페이지 추가 → 홈 화면 → 추가</p>
@@ -1000,6 +1036,7 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
 
   <p class="foot-pill">비밀번호는 초대한 친구에게 받아 입력 · 처음 열면 휴대폰 번호로 시작!</p>
   <p class="foot-note">여행 이야기 · hain793793.github.io/la-vegas-trip</p>
+  <p class="foot-skip"><a id="skipGuideLink" href="./?skip_guide=1">이미 설치했거나 웹으로 계속하기 →</a></p>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1097,6 +1134,16 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
   }
   var copyBtn = document.getElementById('copyUrlBtn');
   if (copyBtn) copyBtn.addEventListener('click', copyUrl);
+})();
+</script>
+<script>
+/* v13.9: guide.html lives inside the PWA scope (./) — register ./sw.js here too, so Android Chrome
+   sees 여행 이야기 as installable directly on this guide page (manifest + service worker + icons).
+   The manifest start_url is ./ so the installed app opens index.html in standalone mode (no guide). */
+(function () {
+  if ('serviceWorker' in navigator) {
+    try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
+  }
 })();
 </script>
 </body>

@@ -773,10 +773,13 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
   var enc = new TextEncoder();
   var dec = new TextDecoder();
 
-  /* ---------------- v13.5 install-first gate ----------------
-     Regular browser + no remembered unlock → install guide first.
-     Installed app (standalone) or ?web=1 or “웹으로 계속하기” → straight to the PIN keypad. */
+  /* ---------------- v13.5 install-first gate (v13.9: straight to the picture guide) ----------------
+     Regular browser + no remembered unlock → straight to the visual guide.html picture guide
+     (location.replace, ?trip= and # kept). Installed app (standalone), ?skip_guide=1 / ?web=1,
+     “웹으로 계속하기” / “이미 설치했어요” (session bypass) or a remembered unlock → PIN keypad.
+     The #installGate card stays only as a fallback if the redirect cannot run. */
   var WEB_GATE_KEY = 'pwa_web_gate_v1';
+  var GUIDE_SKIP_RE = /(?:\?|&)(?:skip_guide|web)=1(?:&|$)/;
   var installGate = document.getElementById('installGate');
   var continueBtn = document.getElementById('installContinue');
 
@@ -815,7 +818,7 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
       badge: '갤럭시 · 갤럭시 탭 · Chrome',
       steps: [
         'Chrome으로 열기',
-        '오른쪽 위 <b>메뉴</b> ' + GATE_ICONS.dots + ' 누르기',
+        '오른쪽 아래 <b>메뉴</b> ' + GATE_ICONS.dots + ' 누르기',
         '<span class="gate-chip">앱 설치</span> → <span class="gate-chip">설치</span>'
       ]
     },
@@ -851,12 +854,31 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
   function webGateBypassed() {
     try { if (sessionStorage.getItem(WEB_GATE_KEY) === '1') return true; } catch (e) {}
     try {
-      if (/(?:\?|&)web=1(?:&|$)/.test(location.search)) {
+      if (GUIDE_SKIP_RE.test(location.search)) {
         sessionStorage.setItem(WEB_GATE_KEY, '1');
         return true;
       }
     } catch (e) {}
     return false;
+  }
+  /* v13.9: regular browser entry lands on the visual picture guide (guide.html) — which is itself
+     installable (manifest.json + ./sw.js scope ./, start_url ./). Keeps ?trip=<id> and #hash. */
+  function guideRedirectUrl() {
+    var trip = '';
+    try {
+      var m = /[?&]trip=([^&#]*)/.exec(location.search || '');
+      if (m && m[1]) trip = '?trip=' + m[1];
+    } catch (e) {}
+    return './guide.html' + trip + (location.hash || '');
+  }
+  function shouldRedirectToGuide(remembered) {
+    return !remembered && !isStandaloneMode() && !webGateBypassed();
+  }
+  function redirectToGuide() {
+    try {
+      location.replace(guideRedirectUrl());
+      return true;
+    } catch (e) { return false; }
   }
   function showInstallGateIfNeeded(remembered) {
     if (!installGate || !lockScreen) return false;
@@ -1175,9 +1197,14 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
     } catch (e) {}
   }
 
-  // v13.5: regular browser with no remembered unlock → install-first gate (installed app skips it)
+  // v13.9: regular browser with no remembered unlock → straight to the picture guide (guide.html).
+  // Installed app (standalone) / ?skip_guide=1 / 웹으로 계속하기 / remembered unlock → the PIN keypad.
   var rememberedPin = readRememberedPin();
-  gateOpen = showInstallGateIfNeeded(!!rememberedPin);
+  if (shouldRedirectToGuide(!!rememberedPin)) {
+    if (!redirectToGuide()) gateOpen = showInstallGateIfNeeded(false); // fallback: compact gate card
+  } else {
+    gateOpen = showInstallGateIfNeeded(!!rememberedPin);
+  }
 
   // Auto-open on this device when the PIN was remembered on a previous unlock
   if (rememberedPin) {
