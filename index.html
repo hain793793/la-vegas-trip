@@ -658,7 +658,8 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
       trips: payload.trips || [],
       activeTripId: payload.activeTripId || null,
       unlockPin: payload.unlockPin || '',
-      masterPin: payload.masterPin || ''
+      masterPin: payload.masterPin || '',
+      masterAuth: payload.masterAuth || null
     };
     appRoot.innerHTML = payload.body;
     appRoot.hidden = false;
