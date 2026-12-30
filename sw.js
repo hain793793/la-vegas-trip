@@ -1,5 +1,5 @@
 /* 여행 이야기 PWA (v2 multi-trip) — static asset cache for instant launch */
-var CACHE = 'yeohaeng-pwa-v7';
+var CACHE = 'yeohaeng-pwa-v8';
 var ASSETS = [
   './',
   './index.html',
