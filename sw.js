@@ -1,5 +1,5 @@
 /* 여행 이야기 PWA (v2 multi-trip) — static asset cache for instant launch */
-var CACHE = 'yeohaeng-pwa-v11-1';
+var CACHE = 'yeohaeng-pwa-v12';
 var ASSETS = [
   './',
   './index.html',
@@ -18,7 +18,8 @@ var ASSETS = [
   './install-guide-iphone.png',
   './install-guide-android.png',
   './install-guide-mac.png',
-  './install-guide-windows.png'
+  './install-guide-windows.png',
+  './mail-forward-guide.png'
 ];
 
 self.addEventListener('install', function (e) {
