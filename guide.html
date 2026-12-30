@@ -140,6 +140,8 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
 }
 .mock-stack { display: flex; flex-direction: column; gap: 14px; }
 .mock-pane { min-width: 0; }
+.mock-pane.pane-iphone svg { max-width: 286px; margin: 0 auto; }
+.mock-pane.pane-ipad svg { max-width: 254px; margin: 0 auto; }
 .mock-pane + .mock-pane { padding-top: 14px; border-top: 1px dashed #EFDDE2; }
 .hl { color: var(--pink-deep); font-weight: 700; background: var(--pink-soft); border-radius: 5px; padding: 0 4px; }
 
@@ -542,7 +544,7 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
       <li class="step">
         <div class="step-head"><span class="step-num">2</span><h3>Safari <svg class="inl-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-share"/></svg> 공유 버튼 누르기</h3></div>
         <div class="mock mock-stack">
-          <div class="mock-pane">
+          <div class="mock-pane pane-iphone">
             <svg viewBox="0 0 400 402" role="img" aria-label="아이폰 Safari 하단 가운데 공유 버튼을 분홍 링과 [아이폰 · 아래 가운데] 말풍선으로 강조한 그림">
               <!-- 아이폰: 얇은 베젤 · 9:19.5 세로 비율 · 작은 다이내믹 아일랜드 · 하단 홈 인디케이터 -->
               <rect x="112" y="8" width="176" height="386" rx="44" fill="#1E1719"/>
@@ -581,40 +583,41 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
               <rect x="176" y="372" width="48" height="3.6" rx="1.8" fill="#36252A"/>
             </svg>
           </div>
-          <div class="mock-pane">
-            <svg viewBox="0 0 400 296" role="img" aria-label="홈 버튼이 있는 4:3 아이패드 Safari 오른쪽 위 공유 버튼을 분홍 링과 [아이패드 · 오른쪽 위] 말풍선으로 강조한 그림">
-              <!-- 아이패드: 슬림하고 균일한 베젤 · 4:3 태블릿 비율 · 아래 베젤 가운데 작은 원형 홈 버튼 -->
-              <rect x="14" y="8" width="372" height="279" rx="28" fill="#1E1719"/>
-              <rect x="24" y="18" width="352" height="244" rx="12" fill="#FFF7EE"/>
-              <text x="38" y="37" font-size="10.5" font-weight="700" fill="#36252A">9:41</text>
+          <div class="mock-pane pane-ipad">
+            <svg viewBox="0 0 250 342" role="img" aria-label="홈 버튼이 있는 세로형 3:4 아이패드 Safari 오른쪽 위 공유 버튼을 분홍 링과 [아이패드 · 오른쪽 위] 말풍선으로 강조한 그림">
+              <!-- v13.7 아이패드(세로 3:4): 아이폰보다 확실히 큰 태블릿 · 슬림 균일 베젤 · 아래 베젤 가운데 원형 홈 버튼 -->
+              <rect x="2" y="6" width="246" height="328" rx="20" fill="#1E1719"/>
+              <circle cx="125" cy="13" r="1.8" fill="#1C1416"/>
+              <rect x="10" y="14" width="230" height="296" rx="8" fill="#FFF7EE"/>
+              <text x="22" y="32" font-size="10" font-weight="700" fill="#36252A">9:41</text>
               <g fill="#36252A">
-                <rect x="330" y="34" width="2.4" height="3.2" rx="0.8"/>
-                <rect x="334" y="32.8" width="2.4" height="4.4" rx="0.8"/>
-                <rect x="338" y="31.6" width="2.4" height="5.6" rx="0.8"/>
-                <rect x="342" y="30.4" width="2.4" height="6.8" rx="0.8"/>
+                <rect x="196" y="29.5" width="2.4" height="3.2" rx="0.8"/>
+                <rect x="200" y="28.3" width="2.4" height="4.4" rx="0.8"/>
+                <rect x="204" y="27.1" width="2.4" height="5.6" rx="0.8"/>
+                <rect x="208" y="25.9" width="2.4" height="6.8" rx="0.8"/>
               </g>
-              <rect x="348" y="29" width="17" height="8" rx="2.4" fill="none" stroke="#36252A" stroke-width="1.1"/>
-              <rect x="350" y="30.8" width="10" height="4.4" rx="1.1" fill="#36252A"/>
-              <rect x="366" y="31.5" width="1.6" height="3" rx="0.8" fill="#36252A"/>
+              <rect x="214" y="24.5" width="17" height="8" rx="2.4" fill="none" stroke="#36252A" stroke-width="1.1"/>
+              <rect x="216" y="26.3" width="10" height="4.4" rx="1.1" fill="#36252A"/>
+              <rect x="232" y="27" width="1.6" height="3" rx="0.8" fill="#36252A"/>
               <!-- iPadOS Safari top toolbar -->
-              <line x1="24" y1="44" x2="376" y2="44" stroke="#F0E5E7"/>
-              <use href="#ico-chev-left" x="36" y="54" width="20" height="20" color="#36252A"/>
-              <use href="#ico-chev-right" x="62" y="54" width="20" height="20" color="#C9B7B3"/>
-              <rect x="90" y="49" width="210" height="30" rx="15" fill="#F4F0F1" stroke="#E6DCDE"/>
-              <use href="#ico-lock" x="100" y="58" width="13" height="13" color="#36252A"/>
-              <text x="118" y="71" font-size="10" font-weight="600" fill="#36252A" textLength="160" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-vegas-trip</text>
-              <circle cx="346" cy="64" r="18" fill="#FFE9F0" stroke="#D9688E" stroke-width="2.4"/>
-              <use href="#ico-share" x="336" y="54" width="20" height="20" color="#D9688E"/>
-              <line x1="24" y1="84" x2="376" y2="84" stroke="#F0E5E7"/>
+              <line x1="10" y1="40" x2="240" y2="40" stroke="#F0E5E7"/>
+              <use href="#ico-chev-left" x="20" y="49" width="18" height="18" color="#36252A"/>
+              <use href="#ico-chev-right" x="42" y="49" width="18" height="18" color="#C9B7B3"/>
+              <rect x="68" y="44" width="136" height="28" rx="14" fill="#F4F0F1" stroke="#E6DCDE"/>
+              <use href="#ico-lock" x="76" y="51" width="12" height="12" color="#36252A"/>
+              <text x="92" y="63" font-size="8" font-weight="600" fill="#36252A" textLength="104" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-vegas-trip</text>
+              <circle cx="222" cy="58" r="15.5" fill="#FFE9F0" stroke="#D9688E" stroke-width="2.2"/>
+              <use href="#ico-share" x="213" y="49" width="18" height="18" color="#D9688E"/>
+              <line x1="10" y1="76" x2="240" y2="76" stroke="#F0E5E7"/>
               <!-- [아이패드 · 오른쪽 위] bubble → top right share -->
-              <polygon points="332,100 360,100 346,84" fill="#D9688E"/>
-              <rect x="196" y="100" width="170" height="40" rx="20" fill="#D9688E"/>
-              <text x="281" y="126" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">아이패드 · 오른쪽 위</text>
+              <polygon points="206,92 234,92 222,77" fill="#D9688E"/>
+              <rect x="94" y="92" width="144" height="38" rx="19" fill="#D9688E"/>
+              <text x="166" y="116" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">아이패드 · 오른쪽 위</text>
               <!-- page preview: install gate first screen -->
-              <use href="#mini-gate-iphone" x="126" y="148" width="148" height="108"/>
+              <use href="#mini-gate-iphone" x="41" y="152" width="168" height="123"/>
               <!-- small round Home Button centered in the bottom bezel -->
-              <circle cx="200" cy="274.5" r="8.5" fill="#120D0E" stroke="#5E5254" stroke-width="1.6"/>
-              <rect x="196" y="270.5" width="8" height="8" rx="2" fill="none" stroke="#8D7C80" stroke-width="1"/>
+              <circle cx="125" cy="322" r="8.5" fill="#120D0E" stroke="#5E5254" stroke-width="1.6"/>
+              <rect x="121" y="318" width="8" height="8" rx="2" fill="none" stroke="#8D7C80" stroke-width="1"/>
             </svg>
           </div>
         </div>
@@ -688,9 +691,10 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
         <div class="step-head"><span class="step-num">1</span><h3>Chrome으로 열기</h3></div>
         <div class="mock">
           <svg viewBox="0 0 400 460" role="img" aria-label="Chrome으로 연 갤럭시 화면 그림 — 앱을 먼저 설치해 주세요! 설치 안내 화면">
-            <rect x="46" y="4" width="308" height="440" rx="34" fill="#2C2326"/>
-            <rect x="54" y="12" width="292" height="424" rx="27" fill="#FFF7EE"/>
-            <circle cx="200" cy="28" r="5.5" fill="#1C1C1E"/>
+            <!-- v13.7 Samsung Galaxy silhouette: sharper corners (rx 15 / 10) + tiny centered punch-hole camera (no island · no home bar) -->
+            <rect x="46" y="4" width="308" height="440" rx="15" fill="#2C2326"/>
+            <rect x="54" y="12" width="292" height="424" rx="10" fill="#FFF7EE"/>
+            <circle cx="200" cy="27" r="4.2" fill="#1C1C1E"/>
             <text x="72" y="44" font-size="14" font-weight="700" fill="#36252A">9:41</text>
             <g fill="#36252A">
               <rect x="286" y="38" width="3.2" height="4" rx="1"/>
@@ -710,7 +714,6 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
             <use href="#ico-dots-v" x="316" y="64" width="22" height="22" color="#36252A"/>
             <!-- v13.6 install-gate first screen (NOT the password keypad) -->
             <use href="#mini-gate-galaxy" x="84" y="150" width="232" height="170"/>
-            <rect x="150" y="424" width="100" height="4.4" rx="2.2" fill="#36252A"/>
           </svg>
         </div>
         <p class="step-desc">카톡에서 열었다면 오른쪽 위 ⋮ → <b>다른 브라우저로 열기(Chrome)</b></p>
@@ -720,9 +723,10 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
         <div class="step-head"><span class="step-num">2</span><h3>오른쪽 위 세로 점 3개(⋮) 누르기</h3></div>
         <div class="mock">
           <svg viewBox="0 0 400 196" role="img" aria-label="Chrome 오른쪽 위 세로 점 세 개 메뉴 버튼을 분홍 링으로 강조한 그림">
-            <rect x="12" y="6" width="376" height="184" rx="32" fill="#2C2326"/>
-            <rect x="21" y="14" width="358" height="168" rx="24" fill="#FFF7EE"/>
-            <circle cx="200" cy="26" r="5" fill="#1C1C1E"/>
+            <!-- v13.7 Samsung Galaxy silhouette: sharper corners (rx 15 / 9) + tiny centered punch-hole camera -->
+            <rect x="12" y="6" width="376" height="184" rx="15" fill="#2C2326"/>
+            <rect x="21" y="14" width="358" height="168" rx="9" fill="#FFF7EE"/>
+            <circle cx="200" cy="25" r="4.2" fill="#1C1C1E"/>
             <text x="42" y="43" font-size="14" font-weight="700" fill="#36252A">9:41</text>
             <g fill="#36252A">
               <rect x="300" y="35" width="3.2" height="4" rx="1"/>
