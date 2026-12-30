@@ -538,6 +538,14 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
   font-weight: 800;
   white-space: nowrap;
 }
+.gate-where {
+  flex-basis: 100%;
+  margin-top: 1px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--lk-muted);
+  line-height: 1.3;
+}
 .gate-guide-link {
   display: inline-flex;
   align-items: center;
@@ -573,6 +581,26 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
   .gate-title { font-size: 19px; }
   .gate-sub { margin-bottom: 10px; }
   .gate-step { min-height: 42px; padding: 6px 9px; }
+}
+/* ===== v13.6 — tablet / laptop: install gate & lock ticket scale up (balanced, not a tiny card in a big screen) ===== */
+@media (min-width: 768px) {
+  .install-gate { max-width: 430px; }
+  .gate-card { padding: 28px 24px 20px; border-radius: 30px; }
+  .gate-icon { width: 104px; height: 104px; border-radius: 26px; margin-bottom: 14px; }
+  .gate-device { font-size: 12.5px; padding: 5px 13px; margin-bottom: 11px; }
+  .gate-title { font-size: 27px; margin-bottom: 6px; }
+  .gate-sub { font-size: 14px; margin-bottom: 18px; }
+  .gate-steps { gap: 10px; }
+  .gate-step { min-height: 54px; padding: 10px 13px; border-radius: 16px; gap: 11px; }
+  .gate-num { width: 26px; height: 26px; font-size: 13.5px; }
+  .gate-step-text { font-size: 14.5px; gap: 4px 6px; }
+  .gate-ico { width: 30px; height: 30px; border-radius: 9px; }
+  .gate-ico svg { width: 21px; height: 21px; }
+  .gate-chip { min-height: 24px; padding: 2px 9px; font-size: 13px; border-radius: 8px; }
+  .gate-where { font-size: 12px; margin-top: 2px; }
+  .gate-guide-link { font-size: 14px; margin-top: 16px; }
+  .gate-continue { font-size: 12.5px; margin-top: 14px; }
+  .lock-inner { max-width: 380px; }
 }
 </style>
 </head>
@@ -769,7 +797,7 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
   }
   /* exact same hand-drawn icon paths as guide.html (ico-share · ico-addhome · ico-dots-v · ico-install-desktop) */
   var GATE_ICONS = {
-    share: '<span class="gate-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 9.2H5.8A1.8 1.8 0 0 0 4 11v8.2A1.8 1.8 0 0 0 5.8 21h12.4a1.8 1.8 0 0 0 1.8-1.8V11a1.8 1.8 0 0 0-1.8-1.8h-2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 15V3.2M8.2 6.8 12 3l3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>',
+    share: '<span class="gate-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 9H6A2 2 0 0 0 4 11v7.8A2 2 0 0 0 6 20.8h12a2 2 0 0 0 2-2V11a2 2 0 0 0-2-2h-2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 15V3M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>',
     addhome: '<span class="gate-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.6v8.8M7.6 12h8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>',
     dots: '<span class="gate-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="19" r="1.9" fill="currentColor"/></svg></span>',
     desktop: '<span class="gate-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="4" width="18.8" height="12.6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.6 20.4h6.8M12 16.6v3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 6.8v5.4M9.4 9.8 12 12.4l2.6-2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
@@ -779,7 +807,7 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
       badge: '아이폰 · 아이패드 · Safari',
       steps: [
         'Safari로 열기 <b>(카톡이면 오른쪽 아래 Safari 아이콘)</b>',
-        GATE_ICONS.share + '아래 <b>공유 버튼</b> 누르기',
+        GATE_ICONS.share + '<b>공유 버튼</b> 누르기 <span class="gate-where">아이폰: 아래 가운데 · 아이패드: 오른쪽 위</span>',
         GATE_ICONS.addhome + '<span class="gate-chip">홈 화면에 추가</span> → <span class="gate-chip">추가</span>'
       ]
     },
