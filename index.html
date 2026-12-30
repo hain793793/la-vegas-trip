@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여행 이야기</title>
+<meta name="description" content="우리 가족·친구의 잠금형 여행 노트">
+<meta name="theme-color" content="#FDFBF2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="여행 이야기">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.css">
+<style>
+/* NanumSquareRound (Naver official CDN) — rounded Korean display face for route / subtitle / title */
+@font-face {
+  font-family: 'NanumSquareRound';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundR.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'NanumSquareRound';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundB.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'NanumSquareRound';
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundEB.woff2) format('woff2');
+}
+
+/* ===== Lock screen — blush-pink boarding pass (static shell, no private content) ===== */
+:root {
+  --lk-bg: #FDFBF2;
+  --lk-ink: #232A38;
+  --lk-muted: #8C7E85;
+  --lk-soft: #3D363A;
+  --lk-card: #FFFFFF;
+  --lk-edge: #F6DCE4;
+  --lk-dot-ring: #F0D5DE;
+  --lk-pink: #EAB5C5;
+  --lk-pink-soft: #F5F2EE;
+  --lk-pink-deep: #C98399;
+  --lk-deco: #F1D2DC;
+  --lk-font-ko: 'SUIT Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --lk-font-num: 'Plus Jakarta Sans', 'SUIT Variable', system-ui, sans-serif;
+  --lk-font-round: 'NanumSquareRound', 'Nunito', 'Plus Jakarta Sans', sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html {
+  margin: 0;
+  padding: 0;
+  background: var(--lk-bg);
+}
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--lk-ink);
+  background: var(--lk-bg);
+  font-family: var(--lk-font-ko);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body.locked { overflow: hidden; }
+
+/* Whisper ivory butter-cream ground (#FDFBF2) + two faint white clouds */
+.lock {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(26px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #FDFBF2;
+}
+.cloud {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.cloud-tr { top: -26px; right: -52px; width: 248px; height: auto; }
+.cloud-bl { bottom: -30px; left: -58px; width: 268px; height: auto; transform: scaleX(-1); }
+
+.lock-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 340px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: lockFade 0.32s ease;
+}
+@keyframes lockFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- Boarding-pass ticket card ---- */
+.ticket {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  background: var(--lk-card);
+  border: 1px solid var(--lk-edge);
+  border-radius: 24px;
+  box-shadow: 0 6px 20px rgba(235, 185, 200, 0.14);
+  overflow: hidden;
+  text-align: center;
+}
+.ticket-top {
+  padding: 22px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lock-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-family: 'NanumSquareRound', 'SUIT Variable', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--lk-ink);
+}
+.lock-miffy {
+  width: 34px;
+  height: 40px;
+  flex: none;
+  display: block;
+  overflow: visible;
+}
+.route-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 11px;
+}
+.route {
+  font-family: 'NanumSquareRound', 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  padding-left: 0.13em;
+  color: var(--lk-ink);
+  line-height: 1;
+}
+.barcode {
+  width: 31px;
+  height: 16px;
+  flex: none;
+  display: block;
+}
+.barcode.bc-left { transform: scaleX(-1); }
+.ticket-sub {
+  margin: 8px 0 0;
+  font-family: 'NanumSquareRound', 'Nunito', sans-serif;
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.075em;
+  color: var(--lk-muted);
+  line-height: 1.2;
+}
+
+/* Dashed perforation with true semicircular notch cutouts */
+.ticket-divider {
+  position: relative;
+  height: 0;
+  border-top: 1px dashed #F6DCE4;
+}
+.ticket-divider .notch {
+  position: absolute;
+  top: -10.5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FDFBF2;
+  border: 1px solid #F6DCE4;
+  box-sizing: border-box;
+}
+.ticket-divider .notch-l { left: -11px; }
+.ticket-divider .notch-r { right: -11px; }
+
+/* Bottom stub: 4 PIN dots + tiny error note */
+.ticket-stub {
+  padding: 18px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  height: 17px;
+}
+.dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid #F0D5DE;
+  background: transparent;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+}
+.dot.filled {
+  background: var(--lk-pink);
+  border-color: var(--lk-pink);
+  transform: scale(1.06);
+}
+.dots.shake { animation: lockShake 0.4s ease; }
+@keyframes lockShake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(3px); }
+  30%, 50%, 70% { transform: translateX(-5px); }
+  40%, 60% { transform: translateX(5px); }
+}
+.lock-msg {
+  margin: 7px 0 0;
+  min-height: 15px;
+  font-family: var(--lk-font-ko);
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  color: #C4A6B2;
+  transition: color 0.15s ease;
+}
+.lock-msg.err {
+  color: var(--lk-pink-deep);
+  font-weight: 700;
+}
+
+/* ---- Crisp white circular keypad (neutral hairline, no pink rim) ---- */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 70px);
+  gap: 18px 28px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 26px;
+}
+.key {
+  width: 70px;
+  height: 70px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid rgba(35, 42, 56, 0.06);
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--lk-ink);
+  font-family: var(--lk-font-num);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 0 4px 12px rgba(35, 42, 56, 0.04);
+  transition: background 0.12s ease, transform 0.1s ease;
+}
+.key:active, .key.pressed {
+  background: #F5F2EE;
+  transform: scale(0.96);
+}
+.key.del svg {
+  width: 25px;
+  height: 25px;
+  display: block;
+}
+.key-deco {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.key-deco svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+/* ---- Remember-this-device row ---- */
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 26px 0 0;
+  padding: 4px 2px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.remember input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.remember-box {
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  border: 1px solid #E8CFD8;
+  background: #FFFFFF;
+  color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(35, 42, 56, 0.05);
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.remember-box svg {
+  width: 11px;
+  height: 11px;
+  display: block;
+}
+.remember input:checked + .remember-box {
+  background: var(--lk-pink);
+  border-color: var(--lk-pink);
+  color: #FFFFFF;
+}
+.remember input:focus-visible + .remember-box {
+  outline: 2px solid var(--lk-pink);
+  outline-offset: 2px;
+}
+.remember-text {
+  font-family: var(--lk-font-ko);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lk-soft);
+}
+
+.lock.loading .keypad { opacity: 0.45; pointer-events: none; }
+.lock.loading .dot.filled { animation: lockPulse 0.9s ease-in-out infinite; }
+@keyframes lockPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* The decrypted app mounts here; hidden until unlocked */
+#appRoot[hidden] { display: none !important; }
+
+@media (max-height: 760px) {
+  .ticket-top { padding: 18px 16px 15px; }
+  .lock-title { font-size: 20px; }
+  .lock-miffy { width: 31px; height: 36px; }
+  .route-row { margin-top: 9px; }
+  .ticket-sub { margin-top: 6px; font-size: 10px; }
+  .ticket-stub { padding: 15px 14px 12px; }
+  .keypad { grid-template-columns: repeat(3, 60px); gap: 18px 28px; margin-top: 20px; }
+  .key, .key-deco { width: 60px; height: 60px; }
+  .key { font-size: 22px; }
+  .key-deco svg { width: 35px; height: 35px; }
+  .key.del svg { width: 22px; height: 22px; }
+  .remember { margin-top: 18px; }
+  .lock-msg { margin-top: 5px; }
+  .cloud-tr { width: 200px; }
+  .cloud-bl { width: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lock-inner, .dot.filled, .lock.loading .dot.filled, .dots.shake { animation: none !important; }
+}
+</style>
+</head>
+<body class="locked">
+<div class="lock" id="lockScreen" role="dialog" aria-modal="true" aria-label="잠금 화면">
+  <svg class="cloud cloud-tr" viewBox="0 0 260 140" aria-hidden="true">
+    <path fill="#FFFFFF" fill-opacity="0.62" d="M52 140 C28 140 12 124 14 104 C16 84 34 72 54 76 C60 48 86 30 116 36 C130 12 172 8 190 34 C216 24 248 44 246 74 C258 78 264 94 258 110 C252 128 236 140 214 140 Z"/>
+  </svg>
+  <svg class="cloud cloud-bl" viewBox="0 0 260 140" aria-hidden="true">
+    <path fill="#FFFFFF" fill-opacity="0.58" d="M52 140 C28 140 12 124 14 104 C16 84 34 72 54 76 C60 48 86 30 116 36 C130 12 172 8 190 34 C216 24 248 44 246 74 C258 78 264 94 258 110 C252 128 236 140 214 140 Z"/>
+  </svg>
+
+  <div class="lock-inner">
+    <section class="ticket" aria-label="여행 이야기 보딩패스">
+      <div class="ticket-top">
+        <h1 class="lock-title">
+          <svg class="lock-miffy" viewBox="0 0 84 100" width="34" height="40" aria-hidden="true">
+            <!-- Authentic Dick Bruna Miffy face: wide squished head, thick upright ears, low wide dot eyes, small straight × mouth, pure white, no blush/whiskers -->
+            <path d="M19.5 49.6
+                     C16.8 40 15.4 22 16.5 11.3
+                     A9.3 9.3 0 0 1 35 11.3
+                     C36.5 22 36.8 36 38.6 44.4
+                     A35 24 0 0 1 45.4 44.4
+                     C47.2 36 47.5 22 49 11.3
+                     A9.3 9.3 0 0 1 67.5 11.3
+                     C68.6 22 67.2 40 64.5 49.6
+                     A35 24 0 1 1 19.5 49.6 Z"
+                  fill="#FFFFFF" stroke="#232A38" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="25.5" cy="71.5" r="2.7" fill="#232A38"/>
+            <circle cx="58.5" cy="71.5" r="2.7" fill="#232A38"/>
+            <path d="M38.6 78.2 L45.4 83.8 M45.4 78.2 L38.6 83.8" stroke="#232A38" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span>여행 이야기</span>
+        </h1>
+        <div class="route-row">
+          <svg class="barcode bc-left" viewBox="0 0 36 18" aria-hidden="true">
+            <g fill="#F1D2DC">
+              <rect x="2" y="3" width="1.8" height="12" rx="0.9"/>
+              <rect x="5.2" y="3" width="2.8" height="12" rx="1.2"/>
+              <rect x="9.6" y="3" width="1.4" height="12" rx="0.7"/>
+              <rect x="12.4" y="3" width="2.4" height="12" rx="1.1"/>
+              <rect x="16.4" y="3" width="1.4" height="12" rx="0.7"/>
+              <rect x="19.2" y="3" width="2.8" height="12" rx="1.2"/>
+              <rect x="23.6" y="3" width="1.8" height="12" rx="0.9"/>
+              <path d="M30.5 2.6 L31.6 6.9 L35.4 8 L31.6 9.1 L30.5 13.4 L29.4 9.1 L25.6 8 L29.4 6.9 Z"/>
+            </g>
+          </svg>
+          <span class="route">LAX · LAS</span>
+          <svg class="barcode bc-right" viewBox="0 0 36 18" aria-hidden="true">
+            <g fill="#F1D2DC">
+              <rect x="2" y="3" width="1.8" height="12" rx="0.9"/>
+              <rect x="5.2" y="3" width="2.8" height="12" rx="1.2"/>
+              <rect x="9.6" y="3" width="1.4" height="12" rx="0.7"/>
+              <rect x="12.4" y="3" width="2.4" height="12" rx="1.1"/>
+              <rect x="16.4" y="3" width="1.4" height="12" rx="0.7"/>
+              <rect x="19.2" y="3" width="2.8" height="12" rx="1.2"/>
+              <rect x="23.6" y="3" width="1.8" height="12" rx="0.9"/>
+              <path d="M30.5 2.6 L31.6 6.9 L35.4 8 L31.6 9.1 L30.5 13.4 L29.4 9.1 L25.6 8 L29.4 6.9 Z"/>
+            </g>
+          </svg>
+        </div>
+        <p class="ticket-sub">BOARDING PASS / ENTER PASSCODE</p>
+      </div>
+
+      <div class="ticket-divider" aria-hidden="true">
+        <span class="notch notch-l"></span>
+        <span class="notch notch-r"></span>
+      </div>
+
+      <div class="ticket-stub">
+        <div class="dots" id="lockDots" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <p class="lock-msg" id="lockMsg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <div class="keypad" id="lockKeypad" role="group" aria-label="숫자 키패드">
+      <button class="key" type="button" data-key="1">1</button>
+      <button class="key" type="button" data-key="2">2</button>
+      <button class="key" type="button" data-key="3">3</button>
+      <button class="key" type="button" data-key="4">4</button>
+      <button class="key" type="button" data-key="5">5</button>
+      <button class="key" type="button" data-key="6">6</button>
+      <button class="key" type="button" data-key="7">7</button>
+      <button class="key" type="button" data-key="8">8</button>
+      <button class="key" type="button" data-key="9">9</button>
+      <span class="key-deco" aria-hidden="true">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M6.5 21.5 L41 9.5 L30.5 39.5 L22.5 28.5 Z" fill="#F1D2DC"/>
+          <path d="M22.5 28.5 L41 9.5 L17 24 Z" fill="#EBC6D3"/>
+          <path d="M22.5 28.5 L23.6 37.5 L28 31.5 Z" fill="#E7BECD"/>
+          <path d="M39.5 28.5 L40.6 31.6 L43.7 32.7 L40.6 33.8 L39.5 36.9 L38.4 33.8 L35.3 32.7 L38.4 31.6 Z" fill="#F5DCE5"/>
+        </svg>
+      </span>
+      <button class="key" type="button" data-key="0">0</button>
+      <button class="key del" type="button" data-key="del" aria-label="지우기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9.2 5.5h9.3A2.5 2.5 0 0 1 21 8v8a2.5 2.5 0 0 1-2.5 2.5H9.2a2 2 0 0 1-1.5-.7L4 12l3.7-5.8a2 2 0 0 1 1.5-.7z"/>
+          <path d="M11.5 9.5l5 5M16.5 9.5l-5 5"/>
+        </svg>
+      </button>
+    </div>
+
+    <label class="remember" for="rememberDevice">
+      <input type="checkbox" id="rememberDevice" checked>
+      <span class="remember-box" aria-hidden="true">
+        <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M2.2 6.4 L4.9 9 L9.8 3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="remember-text">이 기기에서 기억하기</span>
+    </label>
+  </div>
+</div>
+
+<div id="appRoot" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var PIN_LEN = 4;
+  var SALT_LEN = 16;
+  var IV_LEN = 12;
+  var ITERATIONS = 150000;
+  var DEFAULT_TITLE = '여행 이야기';
+  var LOCK_PROMPT = '';
+
+  var lockScreen = document.getElementById('lockScreen');
+  var lockMsg = document.getElementById('lockMsg');
+  var lockDots = document.getElementById('lockDots');
+  var lockKeypad = document.getElementById('lockKeypad');
+  var dots = Array.prototype.slice.call(lockDots.querySelectorAll('.dot'));
+  var appRoot = document.getElementById('appRoot');
+
+  var REMEMBER_KEY = 'pwa_remember_v1';
+  var ENC_PREFIX = 'pwa_v2_enc_';       // stored re-encrypted blobs (after PIN change / new trips)
+  var ENC_IDS_KEY = 'pwa_v2_enc_ids';   // trip ids that have stored blobs
+  var DELETED_KEY = 'pwa_v2_deleted';   // trip ids removed by the admin on this device
+  var rememberInput = document.getElementById('rememberDevice');
+
+  var pinBuf = '';
+  var busy = false;
+  var filesPromise = null;
+  var appScriptEl = null;
+  var mountedOnce = false;
+
+  var enc = new TextEncoder();
+  var dec = new TextDecoder();
+
+  function paintDots() {
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('filled', i < pinBuf.length);
+    }
+  }
+
+  function setMsg(text, isErr) {
+    lockMsg.textContent = text;
+    lockMsg.classList.toggle('err', !!isErr);
+  }
+
+  /* "이 기기에서 기억하기": stored ONLY in this device's localStorage (never in the repo) */
+  function readRememberedPin() {
+    try {
+      var raw = localStorage.getItem(REMEMBER_KEY);
+      if (!raw) return null;
+      var m = /^v1:([0-9]{4})$/.exec(atob(raw));
+      return m ? m[1] : null;
+    } catch (e) { return null; }
+  }
+  function storeRememberedPin(pin) {
+    try { localStorage.setItem(REMEMBER_KEY, btoa('v1:' + pin)); } catch (e) {}
+  }
+  function clearRememberedPin() {
+    try { localStorage.removeItem(REMEMBER_KEY); } catch (e) {}
+  }
+  function readDeleted() {
+    try { return JSON.parse(localStorage.getItem(DELETED_KEY) || '[]'); } catch (e) { return []; }
+  }
+  function readStoredTripIds() {
+    try { return JSON.parse(localStorage.getItem(ENC_IDS_KEY) || '[]'); } catch (e) { return []; }
+  }
+  function b64ToBytes(b64) {
+    var bin = atob(b64);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+  function readStoredOverride(name) {
+    try {
+      var v = localStorage.getItem(ENC_PREFIX + name);
+      return v ? b64ToBytes(v) : null;
+    } catch (e) { return null; }
+  }
+
+  function loadBlob(name) {
+    return fetch(name, { cache: 'no-cache' }).then(function (res) {
+      if (!res.ok) throw new Error(name + ' http ' + res.status);
+      return res.arrayBuffer();
+    }).then(function (buf) { return new Uint8Array(buf); });
+  }
+  function loadFiles() {
+    if (!filesPromise) {
+      filesPromise = Promise.all([loadBlob('payload-master.bin'), loadBlob('payload-la.bin')]).then(function (arr) {
+        return { master: arr[0], la: arr[1] };
+      }).catch(function (err) {
+        filesPromise = null;
+        throw err;
+      });
+    }
+    return filesPromise;
+  }
+
+  function decryptBlob(blob, pin) {
+    var salt = blob.slice(0, SALT_LEN);
+    var iv = blob.slice(SALT_LEN, SALT_LEN + IV_LEN);
+    var ct = blob.slice(SALT_LEN + IV_LEN);
+    return crypto.subtle.importKey(
+      'raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']
+    ).then(function (baseKey) {
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: salt, iterations: ITERATIONS, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+    }).then(function (key) {
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, ct);
+    }).then(function (plainBuf) {
+      return JSON.parse(dec.decode(plainBuf));
+    });
+  }
+
+  function mountApp(payload) {
+    if (!mountedOnce) {
+      var styleEl = document.createElement('style');
+      styleEl.id = 'appStyle';
+      styleEl.textContent = payload.style;
+      document.head.appendChild(styleEl);
+      mountedOnce = true;
+    }
+    window.__PWA_APP = { style: payload.style, body: payload.body, script: payload.script };
+    window.__PWA_BOOT = {
+      v: payload.v,
+      kind: payload.kind,
+      trips: payload.trips || [],
+      activeTripId: payload.activeTripId || null,
+      unlockPin: payload.unlockPin || '',
+      masterPin: payload.masterPin || ''
+    };
+    appRoot.innerHTML = payload.body;
+    appRoot.hidden = false;
+    document.body.classList.remove('locked');
+    if (lockScreen && lockScreen.parentNode) lockScreen.parentNode.removeChild(lockScreen);
+
+    if (appScriptEl && appScriptEl.parentNode) appScriptEl.parentNode.removeChild(appScriptEl);
+    appScriptEl = document.createElement('script');
+    appScriptEl.textContent = payload.script;
+    document.body.appendChild(appScriptEl);
+
+    window.__pwaUnlocked = true;
+    document.dispatchEvent(new CustomEvent('pwa:unlocked'));
+  }
+
+  function showLockAgain() {
+    if (typeof window.__pwaCleanup === 'function') {
+      try { window.__pwaCleanup(); } catch (e) {}
+    }
+    window.__pwaCleanup = null;
+    clearRememberedPin();
+    if (rememberInput) rememberInput.checked = false;
+    appRoot.innerHTML = '';
+    appRoot.hidden = true;
+    if (appScriptEl && appScriptEl.parentNode) appScriptEl.parentNode.removeChild(appScriptEl);
+    document.title = DEFAULT_TITLE;
+    document.body.classList.add('locked');
+    if (lockScreen.parentNode !== document.body) document.body.appendChild(lockScreen);
+    lockScreen.classList.remove('loading');
+    pinBuf = '';
+    busy = false;
+    paintDots();
+    setMsg(LOCK_PROMPT, false);
+  }
+  window.__pwaLock = function () {
+    window.__pwaUnlocked = false;
+    showLockAgain();
+  };
+
+  function failWrongPin() {
+    pinBuf = '';
+    paintDots();
+    lockDots.classList.remove('shake');
+    void lockDots.offsetWidth;
+    lockDots.classList.add('shake');
+    lockScreen.classList.remove('loading');
+    setMsg('비밀번호가 달라! 다시 눌러 줘', true);
+    busy = false;
+  }
+
+  function failWithMessage(text) {
+    pinBuf = '';
+    paintDots();
+    lockScreen.classList.remove('loading');
+    setMsg(text, true);
+    busy = false;
+  }
+
+  function tryUnlock(pin, fromRemember) {
+    busy = true;
+    setMsg('여는 중...', false);
+    lockScreen.classList.add('loading');
+
+    var files = null;
+    var payload = null;
+    var deleted = readDeleted();
+
+    // 1) Master Admin: use the re-encrypted override blob if the Master PIN was changed on this
+    //    device, otherwise the shipped payload-master.bin.
+    var masterOverride = readStoredOverride('master');
+    var step = (masterOverride
+      ? decryptBlob(masterOverride, pin).catch(function () { return null; })
+      : loadFiles().then(function (f) { files = f; return decryptBlob(files.master, pin).catch(function () { return null; }); })
+    ).then(function (p) {
+      if (p && p.kind === 'master') { payload = p; return true; }
+      return false;
+    }).then(function (ok) {
+      if (ok || payload) return null;
+      // 2) Stored trip blobs (LA with a changed PIN, or newly created trips)
+      var ids = readStoredTripIds();
+      var i = 0;
+      function nextStored() {
+        if (i >= ids.length) return null;
+        var id = ids[i++];
+        var blob = readStoredOverride(id);
+        if (!blob) return nextStored();
+        return decryptBlob(blob, pin).then(function (p) {
+          if (p && p.kind === 'trip') { payload = p; return true; }
+          return nextStored();
+        }).catch(function () { return nextStored(); });
+      }
+      return Promise.resolve().then(nextStored);
+    }).then(function () {
+      if (payload) return null;
+      // 3) Shipped LA member payload — skipped if its PIN was changed on this device
+      if (readStoredOverride('la')) return null;
+      return loadFiles().then(function (f) {
+        files = f;
+        return decryptBlob(files.la, pin);
+      }).then(function (p) {
+        if (p && p.kind === 'trip') payload = p;
+      }).catch(function () {});
+    });
+
+    step.then(function () {
+      if (!payload) throw { name: 'OperationError' };
+      if (payload.kind === 'trip' && deleted.indexOf(payload.activeTripId) !== -1) {
+        throw { name: 'DeletedError' };
+      }
+      payload.unlockPin = pin;
+      return null;
+    }).then(function () {
+      if (rememberInput && rememberInput.checked && !fromRemember) {
+        storeRememberedPin(pin);
+      } else if (!fromRemember) {
+        clearRememberedPin();
+      }
+      lockScreen.classList.remove('loading');
+      mountApp(payload);
+    }).catch(function (err) {
+      if (err && err.name === 'DeletedError') {
+        if (fromRemember) clearRememberedPin();
+        failWithMessage('방장이 이 여행을 삭제했어!');
+      } else if (err && err.name === 'OperationError') {
+        // Web Crypto throws OperationError for a wrong PIN (GCM tag mismatch)
+        if (fromRemember) {
+          clearRememberedPin();
+          if (rememberInput) rememberInput.checked = false;
+          failWithMessage('저장된 비밀번호가 달라! 다시 눌러 줘');
+        } else {
+          failWrongPin();
+        }
+      } else {
+        lockScreen.classList.remove('loading');
+        setMsg('불러오지 못했어! 인터넷 확인 후 다시 눌러 줘', true);
+        pinBuf = '';
+        paintDots();
+        busy = false;
+      }
+    });
+  }
+
+  function pressKey(key) {
+    if (busy) return;
+    if (key === 'del') {
+      pinBuf = pinBuf.slice(0, -1);
+      paintDots();
+      setMsg(LOCK_PROMPT, false);
+      return;
+    }
+    if (!/^[0-9]$/.test(key)) return;
+    if (pinBuf.length >= PIN_LEN) return;
+    pinBuf += key;
+    paintDots();
+    setMsg(LOCK_PROMPT, false);
+    if (pinBuf.length === PIN_LEN) {
+      var entered = pinBuf;
+      // tiny pause so the 4th dot is visible before "여는 중..."
+      setTimeout(function () { tryUnlock(entered, false); }, 110);
+    }
+  }
+
+  lockKeypad.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-key]') : null;
+    if (!btn) return;
+    pressKey(btn.getAttribute('data-key'));
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!document.body.classList.contains('locked')) return;
+    if (e.key >= '0' && e.key <= '9') { pressKey(e.key); e.preventDefault(); }
+    else if (e.key === 'Backspace') { pressKey('del'); e.preventDefault(); }
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+
+  // iOS: keep the standalone app from bouncing when input is blurred
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
+  paintDots();
+
+  // Warm up the rounded web fonts so digits and title never flash a fallback face
+  if (document.fonts && document.fonts.load) {
+    try {
+      document.fonts.load('500 24px "Plus Jakarta Sans"', '0123456789');
+      document.fonts.load('500 13px "SUIT Variable"', '여행 이야기');
+      document.fonts.load('700 22px "NanumSquareRound"', '여행 이야기');
+      document.fonts.load('500 14px "Nunito"', 'LAX · LAS');
+    } catch (e) {}
+  }
+
+  // Auto-open on this device when the PIN was remembered on a previous unlock
+  var rememberedPin = readRememberedPin();
+  if (rememberedPin) {
+    if (rememberInput) rememberInput.checked = true;
+    lockScreen.classList.add('loading');
+    setMsg('여는 중...', false);
+    setTimeout(function () { tryUnlock(rememberedPin, true); }, 60);
+  }
+})();
+</script>
+</body>
+</html>
