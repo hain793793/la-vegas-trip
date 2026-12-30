@@ -401,6 +401,179 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) {
   .lock-inner, .dot.filled, .lock.loading .dot.filled, .dots.shake { animation: none !important; }
 }
+
+/* ===== v13.5 install-first gate (regular browser only — hidden in the installed app) ===== */
+.lock.gate-on .lock-inner { display: none; }
+.install-gate {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 360px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: lockFade 0.32s ease;
+}
+.install-gate[hidden] { display: none !important; }
+.gate-card {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--lk-edge);
+  border-radius: 26px;
+  padding: 22px 18px 16px;
+  box-shadow: 0 6px 20px rgba(235, 185, 200, 0.18);
+}
+.gate-icon {
+  width: 84px;
+  height: 84px;
+  border-radius: 22px;
+  display: block;
+  margin: 0 auto 10px;
+  box-shadow: 0 6px 16px rgba(235, 185, 200, 0.28);
+}
+.gate-device {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--lk-font-ko);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--lk-pink-deep);
+  background: #FFF0F5;
+  border: 1px solid #F6DCE4;
+  border-radius: 999px;
+  padding: 4px 11px;
+  margin-bottom: 9px;
+}
+.gate-title {
+  margin: 0 0 4px;
+  font-family: 'NanumSquareRound', 'SUIT Variable', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--lk-ink);
+}
+.gate-sub {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--lk-muted);
+  line-height: 1.4;
+}
+.gate-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+.gate-step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #FFFBF5;
+  border: 1px solid #F3E6E2;
+  border-radius: 14px;
+  padding: 8px 10px;
+  min-height: 46px;
+}
+.gate-num {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--lk-pink);
+  color: #FFFFFF;
+  font-family: var(--lk-font-num);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.gate-step-text {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--lk-font-ko);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lk-soft);
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 4px;
+}
+.gate-step-text b { color: var(--lk-ink); font-weight: 800; }
+.gate-ico {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lk-pink-deep);
+  background: #FFF0F5;
+  border: 1px solid #F6DCE4;
+  border-radius: 8px;
+  vertical-align: middle;
+}
+.gate-ico svg { width: 18px; height: 18px; display: block; }
+.gate-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 22px;
+  padding: 1px 8px;
+  border: 1.5px solid #F2BDD0;
+  border-radius: 7px;
+  background: #FFF0F5;
+  color: var(--lk-pink-deep);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.gate-guide-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 12px;
+  padding: 6px 4px;
+  font-family: var(--lk-font-ko);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--lk-pink-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gate-continue {
+  margin-top: 12px;
+  border: 0;
+  background: transparent;
+  color: #A9969D;
+  font-family: var(--lk-font-ko);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  padding: 8px 12px;
+  min-height: 34px;
+}
+.gate-continue:active { color: var(--lk-pink-deep); }
+@media (max-height: 760px) {
+  .gate-card { padding: 16px 14px 12px; }
+  .gate-icon { width: 68px; height: 68px; border-radius: 18px; margin-bottom: 7px; }
+  .gate-title { font-size: 19px; }
+  .gate-sub { margin-bottom: 10px; }
+  .gate-step { min-height: 42px; padding: 6px 9px; }
+}
 </style>
 </head>
 <body class="locked">
@@ -411,6 +584,18 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
   <svg class="cloud cloud-bl" viewBox="0 0 260 140" aria-hidden="true">
     <path fill="#FFFFFF" fill-opacity="0.58" d="M52 140 C28 140 12 124 14 104 C16 84 34 72 54 76 C60 48 86 30 116 36 C130 12 172 8 190 34 C216 24 248 44 246 74 C258 78 264 94 258 110 C252 128 236 140 214 140 Z"/>
   </svg>
+
+  <div class="install-gate" id="installGate" hidden>
+    <div class="gate-card" role="dialog" aria-label="앱 설치 안내">
+      <img class="gate-icon" src="icon-192.png" width="84" height="84" alt="여행 이야기 앱 아이콘">
+      <div class="gate-device" id="gateDevice"></div>
+      <div class="gate-title">앱을 먼저 설치해 주세요!</div>
+      <p class="gate-sub">홈 화면에 추가하면 여행 이야기가 앱처럼 열려!</p>
+      <ol class="gate-steps" id="gateSteps"></ol>
+      <a class="gate-guide-link" id="gateGuideLink" href="./guide.html">자세한 그림 가이드 보기 →</a>
+    </div>
+    <button type="button" class="gate-continue" id="installContinue">웹으로 계속하기</button>
+  </div>
 
   <div class="lock-inner">
     <section class="ticket" aria-label="여행 이야기 보딩패스">
@@ -552,12 +737,115 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
 
   var pinBuf = '';
   var busy = false;
+  var gateOpen = false;
   var filesPromise = null;
   var appScriptEl = null;
   var mountedOnce = false;
 
   var enc = new TextEncoder();
   var dec = new TextDecoder();
+
+  /* ---------------- v13.5 install-first gate ----------------
+     Regular browser + no remembered unlock → install guide first.
+     Installed app (standalone) or ?web=1 or “웹으로 계속하기” → straight to the PIN keypad. */
+  var WEB_GATE_KEY = 'pwa_web_gate_v1';
+  var installGate = document.getElementById('installGate');
+  var continueBtn = document.getElementById('installContinue');
+
+  function isStandaloneMode() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    } catch (e) {}
+    return window.navigator.standalone === true;
+  }
+  function detectGateDevice() {
+    var ua = navigator.userAgent || '';
+    var touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    if (/iPhone|iPad|iPod/.test(ua) || touchMac) return 'iphone';
+    if (/Android/.test(ua)) return 'android';
+    if (/Macintosh|Mac OS X/.test(ua)) return 'mac';
+    if (/Windows/i.test(ua)) return 'windows';
+    return 'windows';
+  }
+  /* exact same hand-drawn icon paths as guide.html (ico-share · ico-addhome · ico-dots-v · ico-install-desktop) */
+  var GATE_ICONS = {
+    share: '<span class="gate-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 9.2H5.8A1.8 1.8 0 0 0 4 11v8.2A1.8 1.8 0 0 0 5.8 21h12.4a1.8 1.8 0 0 0 1.8-1.8V11a1.8 1.8 0 0 0-1.8-1.8h-2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 15V3.2M8.2 6.8 12 3l3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>',
+    addhome: '<span class="gate-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.6v8.8M7.6 12h8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>',
+    dots: '<span class="gate-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="19" r="1.9" fill="currentColor"/></svg></span>',
+    desktop: '<span class="gate-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="4" width="18.8" height="12.6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.6 20.4h6.8M12 16.6v3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 6.8v5.4M9.4 9.8 12 12.4l2.6-2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+  };
+  var GATE_GUIDE = {
+    iphone: {
+      badge: '아이폰 · 아이패드 · Safari',
+      steps: [
+        'Safari로 열기 <b>(카톡이면 오른쪽 아래 Safari 아이콘)</b>',
+        GATE_ICONS.share + '아래 <b>공유 버튼</b> 누르기',
+        GATE_ICONS.addhome + '<span class="gate-chip">홈 화면에 추가</span> → <span class="gate-chip">추가</span>'
+      ]
+    },
+    android: {
+      badge: '갤럭시 · 갤럭시 탭 · Chrome',
+      steps: [
+        'Chrome으로 열기',
+        '오른쪽 위 <b>메뉴</b> ' + GATE_ICONS.dots + ' 누르기',
+        '<span class="gate-chip">앱 설치</span> → <span class="gate-chip">설치</span>'
+      ]
+    },
+    mac: {
+      badge: '맥북 · Safari',
+      steps: [
+        'Safari로 열기',
+        '메뉴 막대 <span class="gate-chip">파일</span> 누르기',
+        '<span class="gate-chip">Dock에 추가…</span> 누르기'
+      ]
+    },
+    windows: {
+      badge: '윈도우 · Chrome · Edge',
+      steps: [
+        'Chrome이나 Edge로 열기',
+        '주소창 오른쪽 ' + GATE_ICONS.desktop + ' 누르기',
+        '<span class="gate-chip">설치</span> 누르기'
+      ]
+    }
+  };
+  function renderInstallGate() {
+    if (!installGate) return;
+    var g = GATE_GUIDE[detectGateDevice()] || GATE_GUIDE.windows;
+    var devEl = document.getElementById('gateDevice');
+    if (devEl) devEl.textContent = g.badge;
+    var stepsEl = document.getElementById('gateSteps');
+    if (stepsEl) {
+      stepsEl.innerHTML = g.steps.map(function (s, i) {
+        return '<li class="gate-step"><span class="gate-num">' + (i + 1) + '</span><span class="gate-step-text">' + s + '</span></li>';
+      }).join('');
+    }
+  }
+  function webGateBypassed() {
+    try { if (sessionStorage.getItem(WEB_GATE_KEY) === '1') return true; } catch (e) {}
+    try {
+      if (/(?:\?|&)web=1(?:&|$)/.test(location.search)) {
+        sessionStorage.setItem(WEB_GATE_KEY, '1');
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+  function showInstallGateIfNeeded(remembered) {
+    if (!installGate || !lockScreen) return false;
+    renderInstallGate();
+    var bypass = !!remembered || isStandaloneMode() || webGateBypassed();
+    installGate.hidden = bypass;
+    lockScreen.classList.toggle('gate-on', !bypass);
+    return !bypass;
+  }
+  function closeInstallGate() {
+    try { sessionStorage.setItem(WEB_GATE_KEY, '1'); } catch (e) {}
+    gateOpen = false;
+    if (installGate) installGate.hidden = true;
+    if (lockScreen) lockScreen.classList.remove('gate-on');
+    setMsg(LOCK_PROMPT, false);
+  }
+  if (continueBtn) continueBtn.addEventListener('click', closeInstallGate);
 
   function paintDots() {
     for (var i = 0; i < dots.length; i++) {
@@ -689,6 +977,9 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
     document.body.classList.add('locked');
     if (lockScreen.parentNode !== document.body) document.body.appendChild(lockScreen);
     lockScreen.classList.remove('loading');
+    lockScreen.classList.remove('gate-on');
+    if (installGate) installGate.hidden = true;
+    gateOpen = false;
     pinBuf = '';
     busy = false;
     paintDots();
@@ -803,7 +1094,7 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
   }
 
   function pressKey(key) {
-    if (busy) return;
+    if (busy || gateOpen) return;
     if (key === 'del') {
       pinBuf = pinBuf.slice(0, -1);
       paintDots();
@@ -830,6 +1121,7 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
 
   document.addEventListener('keydown', function (e) {
     if (!document.body.classList.contains('locked')) return;
+    if (gateOpen) return;
     if (e.key >= '0' && e.key <= '9') { pressKey(e.key); e.preventDefault(); }
     else if (e.key === 'Backspace') { pressKey('del'); e.preventDefault(); }
   });
@@ -855,8 +1147,11 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
     } catch (e) {}
   }
 
-  // Auto-open on this device when the PIN was remembered on a previous unlock
+  // v13.5: regular browser with no remembered unlock → install-first gate (installed app skips it)
   var rememberedPin = readRememberedPin();
+  gateOpen = showInstallGateIfNeeded(!!rememberedPin);
+
+  // Auto-open on this device when the PIN was remembered on a previous unlock
   if (rememberedPin) {
     if (rememberInput) rememberInput.checked = true;
     lockScreen.classList.add('loading');

@@ -96,7 +96,8 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
   gap: 1px; line-height: 1.15; min-width: 0; touch-action: manipulation;
 }
 .tab b { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
-.tab span { font-family: 'Plus Jakarta Sans', 'SUIT Variable', sans-serif; font-size: 10.5px; font-weight: 600; opacity: 0.85; white-space: nowrap; }
+.tab span { font-family: 'Plus Jakarta Sans', 'SUIT Variable', sans-serif; font-size: 10.5px; font-weight: 600; opacity: 0.85; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.tab span.long { font-size: 9px; letter-spacing: -0.02em; }
 .tab[aria-selected="true"] { background: var(--pink); color: #FFFFFF; box-shadow: 0 4px 12px rgba(217, 104, 142, 0.28); }
 
 /* ---------- panel ---------- */
@@ -366,15 +367,15 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
   </header>
 
   <div class="tabs" role="tablist" aria-label="기기 선택">
-    <button type="button" class="tab" role="tab" id="tab-iphone" data-device="iphone" aria-controls="panel-iphone" aria-selected="false"><b>아이폰</b><span>Safari</span></button>
-    <button type="button" class="tab" role="tab" id="tab-galaxy" data-device="galaxy" aria-controls="panel-galaxy" aria-selected="false"><b>갤럭시</b><span>Chrome</span></button>
+    <button type="button" class="tab" role="tab" id="tab-iphone" data-device="iphone" aria-controls="panel-iphone" aria-selected="false"><b>아이폰</b><span class="long">아이패드 · Safari</span></button>
+    <button type="button" class="tab" role="tab" id="tab-galaxy" data-device="galaxy" aria-controls="panel-galaxy" aria-selected="false"><b>갤럭시</b><span class="long">갤럭시 탭 · Chrome</span></button>
     <button type="button" class="tab" role="tab" id="tab-mac" data-device="mac" aria-controls="panel-mac" aria-selected="false"><b>맥북</b><span>Safari</span></button>
     <button type="button" class="tab" role="tab" id="tab-windows" data-device="windows" aria-controls="panel-windows" aria-selected="false"><b>윈도우</b><span>Chrome · Edge</span></button>
   </div>
 
   <!-- ============================ 아이폰 ============================ -->
   <section class="panel" id="panel-iphone" role="tabpanel" aria-labelledby="tab-iphone" data-device="iphone" hidden>
-    <div class="panel-top"><h2>아이폰</h2><span class="os-pill">Safari</span></div>
+    <div class="panel-top"><h2>아이폰·아이패드</h2><span class="os-pill">Safari</span></div>
     <p class="panel-sub">Safari로 열고 → 아래 공유(□↑) → 홈 화면에 추가</p>
     <ol class="steps">
 
@@ -540,7 +541,7 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
 
   <!-- ============================ 갤럭시 ============================ -->
   <section class="panel" id="panel-galaxy" role="tabpanel" aria-labelledby="tab-galaxy" data-device="galaxy" hidden>
-    <div class="panel-top"><h2>갤럭시</h2><span class="os-pill">Chrome</span></div>
+    <div class="panel-top"><h2>갤럭시·갤럭시 탭</h2><span class="os-pill">Chrome</span></div>
     <p class="panel-sub">Chrome으로 열고 → 오른쪽 위 ⋮ → 앱 설치</p>
     <ol class="steps">
 
