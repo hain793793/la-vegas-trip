@@ -1,5 +1,5 @@
 /* 여행 이야기 PWA (v2 multi-trip) — static asset cache for instant launch */
-var CACHE = 'yeohaeng-pwa-v9';
+var CACHE = 'yeohaeng-pwa-v10';
 var ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,12 @@ var ASSETS = [
   './vegas-route-cute.png',
   './cover-mk-la.jpg',
   './cover-mk-vegas.jpg',
-  './cover-mk-canyon.jpg'
+  './cover-mk-canyon.jpg',
+  './install-guide.png',
+  './install-guide-iphone.png',
+  './install-guide-android.png',
+  './install-guide-mac.png',
+  './install-guide-windows.png'
 ];
 
 self.addEventListener('install', function (e) {
