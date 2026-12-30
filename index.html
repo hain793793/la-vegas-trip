@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>여행 이야기</title>
 <meta name="description" content="우리 가족·친구의 잠금형 여행 노트">
 <meta name="theme-color" content="#FDFBF2">
@@ -78,6 +78,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 body.locked { overflow: hidden; }
+/* iOS PWA polish: lock accidental page pinch-zoom / double-tap zoom (only the map lightbox zooms) */
+html, body { touch-action: pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, a, label, .key, .remember-box { touch-action: manipulation; }
 
 /* Whisper ivory butter-cream ground (#FDFBF2) + two faint white clouds */
 .lock {
@@ -521,6 +524,12 @@ body.locked { overflow: hidden; }
 <script>
 (function () {
   'use strict';
+  // Older iOS Safari can ignore user-scalable=no: block page pinch-zoom, except inside the map lightbox.
+  document.addEventListener('gesturestart', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('.lb, .map-zoom-wrap')) return;
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
   var PIN_LEN = 4;
   var SALT_LEN = 16;
   var IV_LEN = 12;
