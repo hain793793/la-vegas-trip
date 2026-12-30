@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여행 이야기 · 설치 가이드북</title>
+<meta name="description" content="여행 이야기 앱을 아이폰 · 갤럭시 · 맥북 · 윈도우 홈 화면에 정확한 그림으로 설치하는 방법">
+<meta name="theme-color" content="#FFF7EE">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.css">
+<style>
+:root {
+  --bg: #FFF7EE;
+  --card: #FFFFFF;
+  --line: #EFE3E6;
+  --ink: #36252A;
+  --muted: #8A7470;
+  --pink: #D9688E;
+  --pink-soft: #FFE9F0;
+  --pink-deep: #B8436A;
+  --ios-blue: #0A84FF;
+  --shadow: 0 8px 24px rgba(120, 70, 80, 0.07);
+  --radius: 22px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'SUIT Variable', 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+svg { font-family: 'SUIT Variable', 'Plus Jakarta Sans', sans-serif; }
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.page { max-width: 720px; margin: 0 auto; padding: 26px 16px 44px; }
+
+/* ---------- hero ---------- */
+.hero { text-align: center; padding: 6px 0 2px; }
+.brand-icon {
+  width: 78px; height: 78px; border-radius: 21px; display: block; margin: 0 auto 14px;
+  border: 1px solid var(--line); background: #FFFDF7; box-shadow: var(--shadow);
+}
+.eyebrow {
+  margin: 0 0 6px; font-family: 'Plus Jakarta Sans', 'SUIT Variable', sans-serif;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--pink);
+}
+h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-spacing: -0.03em; font-weight: 800; }
+.lead { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+
+/* ---------- app card ---------- */
+.appcard {
+  margin: 20px auto 0; background: var(--card); border: 1px solid var(--line);
+  border-radius: 20px; padding: 16px; text-align: left; box-shadow: var(--shadow);
+}
+.appcard-main { display: flex; align-items: center; gap: 12px; }
+.appcard-icon { width: 48px; height: 48px; border-radius: 13px; flex: none; border: 1px solid var(--line); }
+.appcard-name { display: block; font-size: 16px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
+.appcard-url {
+  display: block; margin-top: 2px; font-family: 'Plus Jakarta Sans', 'SUIT Variable', sans-serif;
+  font-size: 12.5px; font-weight: 600; color: var(--muted); word-break: break-all;
+}
+.appcard-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 44px; border-radius: 14px; border: 1px solid transparent; font: inherit;
+  font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none;
+  touch-action: manipulation;
+}
+.btn-main { background: var(--pink); color: #FFFFFF; }
+.btn-main:active { transform: scale(0.98); }
+.btn-soft { background: var(--pink-soft); color: var(--pink-deep); border-color: #F7D3DF; }
+.btn-soft:active { transform: scale(0.98); }
+
+/* ---------- tabs ---------- */
+.tabs {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+  margin: 22px 0 14px; padding: 5px; background: #FFFDF9;
+  border: 1px solid var(--line); border-radius: 18px;
+  position: sticky; top: 8px; z-index: 10;
+  box-shadow: 0 6px 18px rgba(120, 70, 80, 0.06);
+}
+.tab {
+  appearance: none; border: 0; background: transparent; border-radius: 13px;
+  padding: 8px 2px 7px; font: inherit; color: var(--muted); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; line-height: 1.15; min-width: 0; touch-action: manipulation;
+}
+.tab b { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.tab span { font-family: 'Plus Jakarta Sans', 'SUIT Variable', sans-serif; font-size: 10.5px; font-weight: 600; opacity: 0.85; white-space: nowrap; }
+.tab[aria-selected="true"] { background: var(--pink); color: #FFFFFF; box-shadow: 0 4px 12px rgba(217, 104, 142, 0.28); }
+
+/* ---------- panel ---------- */
+.panel[hidden] { display: none; }
+.panel-top { display: flex; align-items: center; gap: 8px; margin: 6px 4px 4px; }
+.panel-top h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.os-pill {
+  font-family: 'Plus Jakarta Sans', 'SUIT Variable', sans-serif; font-size: 12px; font-weight: 700;
+  color: var(--pink-deep); background: var(--pink-soft); border-radius: 999px; padding: 3px 10px;
+}
+.panel-sub { margin: 0 4px 12px; color: var(--muted); font-size: 13.5px; }
+
+/* ---------- steps ---------- */
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.step {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; box-shadow: var(--shadow);
+}
+.step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.step-num {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--pink); color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.step-head h3 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; word-break: keep-all; }
+.mock { background: #FFF9F4; border: 1px solid #F4E6E9; border-radius: 16px; padding: 12px; overflow: hidden; }
+.mock svg { display: block; width: 100%; height: auto; }
+.step-desc { margin: 12px 2px 0; font-size: 14.5px; line-height: 1.6; color: #5B4743; word-break: keep-all; }
+.step-desc b { color: var(--ink); font-weight: 700; }
+.hl { color: var(--pink-deep); font-weight: 700; background: var(--pink-soft); border-radius: 5px; padding: 0 4px; }
+
+/* ---------- footer ---------- */
+.foot-pill {
+  margin: 22px auto 0; width: fit-content; max-width: 100%;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 11px 18px; background: #FFF3D6; border: 1px solid #F6E2B8;
+  border-radius: 999px; color: #8A5A2B; font-size: 13.5px; font-weight: 700; line-height: 1.45;
+  word-break: keep-all;
+}
+.foot-note {
+  margin: 16px 0 0; text-align: center; font-family: 'Plus Jakarta Sans', 'SUIT Variable', sans-serif;
+  font-size: 12px; font-weight: 600; color: #B7A19C;
+}
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 12px); background: var(--ink); color: #FFFFFF;
+  padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 50; max-width: calc(100vw - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (min-width: 640px) {
+  .page { padding: 34px 20px 48px; }
+  .step { padding: 20px; }
+  .mock { padding: 16px; }
+  .tab b { font-size: 15.5px; }
+  .tab span { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== shared inline icon symbols (every icon below is a hand-drawn exact SVG) ===== -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gSafari" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#37A6FB"/>
+      <stop offset="1" stop-color="#0B6BDF"/>
+    </linearGradient>
+    <clipPath id="clipAppIcon" clipPathUnits="objectBoundingBox">
+      <rect x="0" y="0" width="1" height="1" rx="0.225" ry="0.225"/>
+    </clipPath>
+  </defs>
+
+  <!-- Safari compass app icon -->
+  <symbol id="ico-safari" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="14.5" fill="url(#gSafari)"/>
+    <circle cx="32" cy="32" r="24.5" fill="#F8FBFF"/>
+    <g stroke="#8FA9C4" stroke-width="1.5" stroke-linecap="round">
+      <line x1="54.5" y1="32" x2="51.5" y2="32"/>
+      <line x1="51.5" y1="43.25" x2="48.9" y2="41.75"/>
+      <line x1="43.25" y1="51.5" x2="41.75" y2="48.9"/>
+      <line x1="32" y1="54.5" x2="32" y2="51.5"/>
+      <line x1="20.75" y1="51.5" x2="22.25" y2="48.9"/>
+      <line x1="12.5" y1="43.25" x2="15.1" y2="41.75"/>
+      <line x1="9.5" y1="32" x2="12.5" y2="32"/>
+      <line x1="12.5" y1="20.75" x2="15.1" y2="22.25"/>
+      <line x1="20.75" y1="12.5" x2="22.25" y2="15.1"/>
+      <line x1="32" y1="9.5" x2="32" y2="12.5"/>
+      <line x1="43.25" y1="12.5" x2="41.75" y2="15.1"/>
+      <line x1="51.5" y1="20.75" x2="48.9" y2="22.25"/>
+    </g>
+    <polygon points="44.5,19.5 34.8,34.8 29.2,29.2" fill="#FF3B30"/>
+    <polygon points="19.5,44.5 29.2,29.2 34.8,34.8" fill="#FFFFFF" stroke="#C7D5E4" stroke-width="0.9" stroke-linejoin="round"/>
+    <circle cx="32" cy="32" r="1.5" fill="#C7D5E4"/>
+  </symbol>
+
+  <!-- iOS share (box + up arrow) -->
+  <symbol id="ico-share" viewBox="0 0 24 24">
+    <path d="M8.2 9.2H5.8A1.8 1.8 0 0 0 4 11v8.2A1.8 1.8 0 0 0 5.8 21h12.4a1.8 1.8 0 0 0 1.8-1.8V11a1.8 1.8 0 0 0-1.8-1.8h-2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M12 15V3.2M8.2 6.8 12 3l3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- iOS "홈 화면에 추가" rounded square + plus -->
+  <symbol id="ico-addhome" viewBox="0 0 24 24">
+    <rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M12 7.6v8.8M7.6 12h8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- padlock -->
+  <symbol id="ico-lock" viewBox="0 0 24 24">
+    <rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="currentColor"/>
+    <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- reload -->
+  <symbol id="ico-refresh" viewBox="0 0 24 24">
+    <path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M19 4.6v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- Chrome vertical three dots (⋮) -->
+  <symbol id="ico-dots-v" viewBox="0 0 24 24">
+    <circle cx="12" cy="5" r="1.9" fill="currentColor"/>
+    <circle cx="12" cy="12" r="1.9" fill="currentColor"/>
+    <circle cx="12" cy="19" r="1.9" fill="currentColor"/>
+  </symbol>
+
+  <!-- Chrome Android "앱 설치" (phone + down arrow) -->
+  <symbol id="ico-install-mobile" viewBox="0 0 24 24">
+    <rect x="5.5" y="2.5" width="13" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M12 7.2v7.6M8.8 11.8 12 15l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- Chrome / Edge desktop install icon (monitor + down arrow) -->
+  <symbol id="ico-install-desktop" viewBox="0 0 24 24">
+    <rect x="2.6" y="4" width="18.8" height="12.6" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M8.6 20.4h6.8M12 16.6v3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M12 6.8v5.4M9.4 9.8 12 12.4l2.6-2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- chevrons -->
+  <symbol id="ico-chev-left" viewBox="0 0 24 24">
+    <path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ico-chev-right" viewBox="0 0 24 24">
+    <path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- bookmarks (Safari toolbar) -->
+  <symbol id="ico-book" viewBox="0 0 24 24">
+    <path d="M12 6.3C10.5 5 8.4 4.4 5.6 4.4c-.6 0-1 .4-1 1v12c0 .6.4 1 1 1 2.8 0 4.9.6 6.4 1.8 1.5-1.2 3.6-1.8 6.4-1.8.6 0 1-.4 1-1v-12c0-.6-.4-1-1-1-2.8 0-4.9.6-6.4 1.9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M12 6.3v13.7" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+
+  <!-- tabs (two overlapping squares) -->
+  <symbol id="ico-tabs" viewBox="0 0 24 24">
+    <rect x="4" y="7" width="12.5" height="12.5" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M8.3 7V6.2A1.8 1.8 0 0 1 10.1 4.4h7.6A1.8 1.8 0 0 1 19.5 6.2v7.6a1.8 1.8 0 0 1-1.8 1.8H16.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+  </symbol>
+
+  <!-- star -->
+  <symbol id="ico-star" viewBox="0 0 24 24">
+    <path d="m12 3.6 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- copy (two overlapping squares) -->
+  <symbol id="ico-copy" viewBox="0 0 24 24">
+    <rect x="8.5" y="8.5" width="12" height="12" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M15.5 8.5V5.8A1.8 1.8 0 0 0 13.7 4h-7.9A1.8 1.8 0 0 0 4 5.8v7.9a1.8 1.8 0 0 0 1.8 1.8H8.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+  </symbol>
+
+  <!-- bookmark ribbon -->
+  <symbol id="ico-bookmark" viewBox="0 0 24 24">
+    <path d="M7 4.2h10a1 1 0 0 1 1 1v14.6l-6-3.6-6 3.6V5.2a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- reading list glasses -->
+  <symbol id="ico-glasses" viewBox="0 0 24 24">
+    <circle cx="7" cy="14" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="17" cy="14" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M10.1 13.5c.6-.5 1.2-.7 1.9-.7s1.3.2 1.9.7M4 11.5 5.8 7h1.6M20 11.5 18.2 7h-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- open in new tab -->
+  <symbol id="ico-newtab" viewBox="0 0 24 24">
+    <path d="M13.5 4.5h6v6M19.5 4.5 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17 13.6v4.2a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 17.8V8.4a1.8 1.8 0 0 1 1.8-1.8h4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- plus in rounded square (new tab) -->
+  <symbol id="ico-plus-square" viewBox="0 0 24 24">
+    <rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- incognito (new secret tab) -->
+  <symbol id="ico-incognito" viewBox="0 0 24 24">
+    <path d="M4 10.8c0-2.6 3.6-4.4 8-4.4s8 1.8 8 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M2.8 11h18.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="7.4" cy="15.7" r="2.9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <circle cx="16.6" cy="15.7" r="2.9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M10.3 15.3c.5-.3 1.1-.5 1.7-.5s1.2.2 1.7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- download -->
+  <symbol id="ico-download" viewBox="0 0 24 24">
+    <path d="M12 4v10.5M7.6 10.4 12 14.8l4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M4.5 18.8h15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- clock (history) -->
+  <symbol id="ico-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M12 7.2V12l3.2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- macOS Safari sidebar button -->
+  <symbol id="ico-sidebar" viewBox="0 0 24 24">
+    <rect x="3.2" y="4.6" width="17.6" height="14.8" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="M9.4 4.6v14.8" stroke="currentColor" stroke-width="1.7"/>
+  </symbol>
+
+  <!-- macOS Finder app icon -->
+  <symbol id="ico-finder" viewBox="0 0 64 64">
+    <rect x="1" y="1" width="62" height="62" rx="14" fill="#2196F3"/>
+    <path d="M1 15A14 14 0 0 1 15 1h17v62H15A14 14 0 0 1 1 49Z" fill="#9CD9FB"/>
+    <rect x="21" y="22" width="4.6" height="11" rx="2.3" fill="#1E3A5F"/>
+    <rect x="38.4" y="22" width="4.6" height="11" rx="2.3" fill="#12304F"/>
+    <path d="M16 37c6 10 26 10 32 0" fill="none" stroke="#1E3A5F" stroke-width="3.4" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- macOS Dock trash -->
+  <symbol id="ico-trash" viewBox="0 0 64 64">
+    <path d="M18 20h28l-3 30a5 5 0 0 1-5 4.4H26a5 5 0 0 1-5-4.4Z" fill="#EAF0F5" stroke="#9FB1C2" stroke-width="2"/>
+    <path d="M14 20h36M24 20l2.2-5.2h11.6L40 20" fill="none" stroke="#9FB1C2" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M27 28v18M32 28v18M37 28v18" stroke="#B6C5D3" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<main class="page">
+  <header class="hero">
+    <img class="brand-icon" src="icon-192.png" width="78" height="78" alt="여행 이야기 앱 아이콘">
+    <p class="eyebrow">여행 이야기 · 설치 가이드북</p>
+    <h1>홈 화면에 앱처럼<br>추가하는 방법</h1>
+    <p class="lead">내 기기를 고르고, 그림 그대로만 따라 하면 돼!</p>
+
+    <div class="appcard">
+      <div class="appcard-main">
+        <img class="appcard-icon" src="icon-192.png" width="48" height="48" alt="">
+        <div>
+          <span class="appcard-name">여행 이야기</span>
+          <span class="appcard-url" id="appUrl">https://hain793793.github.io/la-vegas-trip/</span>
+        </div>
+      </div>
+      <div class="appcard-actions">
+        <button type="button" class="btn btn-main" id="copyUrlBtn">주소 복사</button>
+        <a class="btn btn-soft" id="openAppBtn" href="https://hain793793.github.io/la-vegas-trip/" target="_blank" rel="noopener">앱 바로 열기</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="기기 선택">
+    <button type="button" class="tab" role="tab" id="tab-iphone" data-device="iphone" aria-controls="panel-iphone" aria-selected="false"><b>아이폰</b><span>Safari</span></button>
+    <button type="button" class="tab" role="tab" id="tab-galaxy" data-device="galaxy" aria-controls="panel-galaxy" aria-selected="false"><b>갤럭시</b><span>Chrome</span></button>
+    <button type="button" class="tab" role="tab" id="tab-mac" data-device="mac" aria-controls="panel-mac" aria-selected="false"><b>맥북</b><span>Safari</span></button>
+    <button type="button" class="tab" role="tab" id="tab-windows" data-device="windows" aria-controls="panel-windows" aria-selected="false"><b>윈도우</b><span>Chrome · Edge</span></button>
+  </div>
+
+  <!-- ============================ 아이폰 ============================ -->
+  <section class="panel" id="panel-iphone" role="tabpanel" aria-labelledby="tab-iphone" data-device="iphone" hidden>
+    <div class="panel-top"><h2>아이폰</h2><span class="os-pill">Safari</span></div>
+    <p class="panel-sub">Safari로 열고 → 아래 공유(□↑) → 홈 화면에 추가</p>
+    <ol class="steps">
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">1</span><h3>카톡에서 열었다면 Safari로 열기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 500" role="img" aria-label="카카오톡 인앱 브라우저 오른쪽 아래 Safari 아이콘을 분홍 링으로 강조한 그림">
+            <rect x="50" y="4" width="300" height="438" rx="46" fill="#3A2D30"/>
+            <rect x="57" y="11" width="286" height="424" rx="39" fill="#FFF7EE"/>
+            <rect x="165" y="19" width="70" height="20" rx="10" fill="#1C1C1E"/>
+            <text x="80" y="38" font-size="15" font-weight="700" fill="#36252A">9:41</text>
+            <g fill="#36252A">
+              <rect x="286" y="32" width="3.4" height="4" rx="1"/>
+              <rect x="291.2" y="30" width="3.4" height="6" rx="1"/>
+              <rect x="296.4" y="28" width="3.4" height="8" rx="1"/>
+              <rect x="301.6" y="26" width="3.4" height="10" rx="1"/>
+            </g>
+            <rect x="310" y="25" width="24" height="11" rx="3.2" fill="none" stroke="#36252A" stroke-width="1.4"/>
+            <rect x="312.4" y="27.4" width="15" height="6.2" rx="1.6" fill="#36252A"/>
+            <rect x="335" y="29" width="2" height="3" rx="1" fill="#36252A"/>
+            <!-- in-app top bar -->
+            <rect x="57" y="48" width="286" height="42" fill="#FFFFFF"/>
+            <line x1="57" y1="90" x2="343" y2="90" stroke="#F0E5E7" stroke-width="1"/>
+            <path d="M80 64l10 10M90 64l-10 10" stroke="#36252A" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="200" y="77" text-anchor="middle" font-size="12.5" font-weight="600" fill="#36252A" textLength="178" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-vegas-trip</text>
+            <g fill="#36252A"><circle cx="322" cy="64" r="1.8"/><circle cx="322" cy="69" r="1.8"/><circle cx="322" cy="74" r="1.8"/></g>
+            <!-- app lock screen preview -->
+            <image href="icon-192.png" x="160" y="108" width="80" height="80" clip-path="url(#clipAppIcon)"/>
+            <text x="200" y="224" text-anchor="middle" font-size="23" font-weight="800" fill="#36252A">여행 이야기</text>
+            <g fill="none" stroke="#EAB5C5" stroke-width="1.8">
+              <circle cx="173" cy="248" r="5"/><circle cx="191" cy="248" r="5"/><circle cx="209" cy="248" r="5"/><circle cx="227" cy="248" r="5"/>
+            </g>
+            <circle cx="173" cy="248" r="5" fill="#EAB5C5"/>
+            <text x="200" y="276" text-anchor="middle" font-size="12.5" fill="#9A8480">친구에게 받은 비밀번호 4자리</text>
+            <rect x="118" y="296" width="164" height="40" rx="20" fill="#FFFFFF" stroke="#EFE3E6"/>
+            <text x="200" y="322" text-anchor="middle" font-size="14" font-weight="700" fill="#B39A95">비밀번호 입력</text>
+            <!-- callout -->
+            <rect x="204" y="348" width="142" height="30" rx="15" fill="#D9688E"/>
+            <path d="M296 378l14 0-7 9z" fill="#D9688E"/>
+            <text x="275" y="369" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">Safari로 열기</text>
+            <!-- in-app bottom toolbar -->
+            <line x1="57" y1="392" x2="343" y2="392" stroke="#F0E5E7" stroke-width="1"/>
+            <use href="#ico-chev-left" x="78" y="398" width="24" height="24" color="#36252A"/>
+            <use href="#ico-chev-right" x="122" y="398" width="24" height="24" color="#C9B7B3"/>
+            <use href="#ico-share" x="166" y="398" width="24" height="24" color="#36252A"/>
+            <circle cx="304" cy="410" r="24" fill="#FFE9F0" stroke="#D9688E" stroke-width="2.6"/>
+            <use href="#ico-safari" x="288" y="394" width="32" height="32"/>
+            <rect x="150" y="426" width="100" height="4.6" rx="2.3" fill="#36252A"/>
+            <!-- Safari address bar showing the real URL -->
+            <rect x="16" y="454" width="368" height="40" rx="20" fill="#FFFFFF" stroke="#E6DADC" stroke-width="1.4"/>
+            <text x="34" y="480" font-size="16" font-weight="700" fill="#36252A">aA</text>
+            <use href="#ico-lock" x="66" y="465" width="19" height="19" color="#36252A"/>
+            <text x="92" y="480" font-size="14.5" font-weight="600" fill="#36252A" textLength="234" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-vegas-trip</text>
+            <use href="#ico-refresh" x="340" y="465" width="20" height="20" color="#36252A"/>
+          </svg>
+        </div>
+        <p class="step-desc">카톡에서 열었다면 오른쪽 아래 🧭 Safari 아이콘을 눌러 열기. Safari 주소창에 <span class="hl">hain793793.github.io/la-vegas-trip</span> 이 보이면 성공!</p>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">2</span><h3>Safari 아래 공유 버튼(□↑) 누르기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 460" role="img" aria-label="iOS Safari 하단 가운데 공유 버튼을 분홍 링으로 강조한 그림">
+            <rect x="50" y="4" width="300" height="440" rx="46" fill="#3A2D30"/>
+            <rect x="57" y="11" width="286" height="424" rx="39" fill="#FFF7EE"/>
+            <rect x="165" y="19" width="70" height="20" rx="10" fill="#1C1C1E"/>
+            <text x="80" y="38" font-size="15" font-weight="700" fill="#36252A">9:41</text>
+            <g fill="#36252A">
+              <rect x="286" y="32" width="3.4" height="4" rx="1"/>
+              <rect x="291.2" y="30" width="3.4" height="6" rx="1"/>
+              <rect x="296.4" y="28" width="3.4" height="8" rx="1"/>
+              <rect x="301.6" y="26" width="3.4" height="10" rx="1"/>
+            </g>
+            <rect x="310" y="25" width="24" height="11" rx="3.2" fill="none" stroke="#36252A" stroke-width="1.4"/>
+            <rect x="312.4" y="27.4" width="15" height="6.2" rx="1.6" fill="#36252A"/>
+            <rect x="335" y="29" width="2" height="3" rx="1" fill="#36252A"/>
+            <!-- page content -->
+            <image href="icon-192.png" x="166" y="92" width="68" height="68" clip-path="url(#clipAppIcon)"/>
+            <text x="200" y="192" text-anchor="middle" font-size="22" font-weight="800" fill="#36252A">여행 이야기</text>
+            <g fill="none" stroke="#EAB5C5" stroke-width="1.8">
+              <circle cx="173" cy="214" r="5"/><circle cx="191" cy="214" r="5"/><circle cx="209" cy="214" r="5"/><circle cx="227" cy="214" r="5"/>
+            </g>
+            <circle cx="173" cy="214" r="5" fill="#EAB5C5"/>
+            <text x="200" y="242" text-anchor="middle" font-size="12.5" fill="#9A8480">친구에게 받은 비밀번호 4자리</text>
+            <rect x="118" y="260" width="164" height="38" rx="19" fill="#FFFFFF" stroke="#EFE3E6"/>
+            <text x="200" y="285" text-anchor="middle" font-size="13.5" font-weight="700" fill="#B39A95">비밀번호 입력</text>
+            <!-- iOS Safari bottom address bar -->
+            <rect x="70" y="298" width="260" height="40" rx="20" fill="#F4F0F1" stroke="#E6DCDE" stroke-width="1.2"/>
+            <text x="86" y="324" font-size="15" font-weight="700" fill="#36252A">aA</text>
+            <use href="#ico-lock" x="113" y="310" width="16" height="16" color="#36252A"/>
+            <text x="135" y="323" font-size="12.2" font-weight="600" fill="#36252A" textLength="164" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-vegas-trip</text>
+            <use href="#ico-refresh" x="305" y="309" width="19" height="19" color="#36252A"/>
+            <!-- iOS Safari bottom toolbar — share icon in the center -->
+            <use href="#ico-chev-left" x="77" y="360" width="26" height="26" color="#36252A"/>
+            <use href="#ico-chev-right" x="125" y="360" width="26" height="26" color="#C9B7B3"/>
+            <circle cx="200" cy="373" r="30" fill="none" stroke="#D9688E" stroke-width="1.5" opacity="0.35"/>
+            <circle cx="200" cy="373" r="25" fill="#FFE9F0" stroke="#D9688E" stroke-width="2.6"/>
+            <use href="#ico-share" x="186" y="359" width="28" height="28" color="#D9688E"/>
+            <use href="#ico-book" x="249" y="360" width="26" height="26" color="#36252A"/>
+            <use href="#ico-tabs" x="297" y="360" width="26" height="26" color="#36252A"/>
+            <rect x="150" y="418" width="100" height="4.6" rx="2.3" fill="#36252A"/>
+          </svg>
+        </div>
+        <p class="step-desc">Safari 아래 가운데에 있는 <b>공유 버튼(□↑)</b>을 눌러!</p>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">3</span><h3>‘홈 화면에 추가’ → ‘추가’ 누르기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 592" role="img" aria-label="iOS 공유 시트의 홈 화면에 추가 항목과, 미피 아이콘이 보이는 추가 확인 창을 그린 그림">
+            <!-- share sheet -->
+            <rect x="16" y="8" width="368" height="324" rx="26" fill="#FFFFFF" stroke="#E9DDE0"/>
+            <rect x="176" y="20" width="48" height="5" rx="2.5" fill="#D8CCCF"/>
+            <!-- app circles row -->
+            <circle cx="70" cy="54" r="17" fill="#34C759"/>
+            <path d="M61 51.5a8.5 6.5 0 1 1 0 6.5l-2.5 2.2.6-3.6a8.5 6.5 0 0 1 1.9-5.1Z" fill="#FFFFFF" opacity="0.96"/>
+            <circle cx="120" cy="54" r="17" fill="#1E88FF"/>
+            <rect x="111" y="47" width="18" height="13" rx="3" fill="#FFFFFF"/>
+            <path d="M112 49l8 6 8-6" fill="none" stroke="#1E88FF" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="170" cy="54" r="17" fill="#FEE500"/>
+            <text x="170" y="57" text-anchor="middle" font-size="7.5" font-weight="800" fill="#391B1B">TALK</text>
+            <circle cx="220" cy="54" r="17" fill="#E7E2E4"/>
+            <use href="#ico-copy" x="210" y="44" width="20" height="20" color="#6B5A5D"/>
+            <circle cx="270" cy="54" r="17" fill="#E7E2E4"/>
+            <g fill="#6B5A5D"><circle cx="262" cy="54" r="1.8"/><circle cx="270" cy="54" r="1.8"/><circle cx="278" cy="54" r="1.8"/></g>
+            <text x="70" y="88" text-anchor="middle" font-size="10.5" fill="#7C6662">메시지</text>
+            <text x="120" y="88" text-anchor="middle" font-size="10.5" fill="#7C6662">메일</text>
+            <text x="170" y="88" text-anchor="middle" font-size="10.5" fill="#7C6662">카카오톡</text>
+            <text x="220" y="88" text-anchor="middle" font-size="10.5" fill="#7C6662">링크 복사</text>
+            <text x="270" y="88" text-anchor="middle" font-size="10.5" fill="#7C6662">더보기</text>
+            <line x1="30" y1="100" x2="370" y2="100" stroke="#EFE4E6" stroke-width="1"/>
+            <!-- action rows -->
+            <use href="#ico-copy" x="40" y="115" width="22" height="22" color="#36252A"/>
+            <text x="72" y="132" font-size="15" font-weight="500" fill="#36252A">복사하기</text>
+            <use href="#ico-glasses" x="40" y="151" width="22" height="22" color="#36252A"/>
+            <text x="72" y="168" font-size="15" font-weight="500" fill="#36252A">읽기 목록에 추가</text>
+            <use href="#ico-bookmark" x="40" y="187" width="22" height="22" color="#36252A"/>
+            <text x="72" y="204" font-size="15" font-weight="500" fill="#36252A">책갈피 추가</text>
+            <use href="#ico-star" x="40" y="223" width="22" height="22" color="#36252A"/>
+            <text x="72" y="240" font-size="15" font-weight="500" fill="#36252A">즐겨찾기에 추가</text>
+            <!-- highlighted row: 홈 화면에 추가 -->
+            <rect x="26" y="253" width="348" height="34" rx="12" fill="#FFE9F0" stroke="#D9688E" stroke-width="2"/>
+            <use href="#ico-addhome" x="40" y="259" width="22" height="22" color="#B8436A"/>
+            <text x="72" y="276" font-size="15" font-weight="800" fill="#B8436A">홈 화면에 추가</text>
+            <use href="#ico-newtab" x="40" y="295" width="22" height="22" color="#36252A"/>
+            <text x="72" y="312" font-size="15" font-weight="500" fill="#36252A">새로운 탭으로 열기</text>
+            <!-- arrow -->
+            <path d="M200 342v26M188 357l12 12 12-12" fill="none" stroke="#D9688E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- add-to-home-screen confirmation -->
+            <rect x="44" y="384" width="312" height="196" rx="26" fill="#FFFFFF" stroke="#E9DDE0"/>
+            <text x="74" y="424" font-size="16" fill="#0A84FF">취소</text>
+            <text x="326" y="424" text-anchor="end" font-size="16" font-weight="700" fill="#0A84FF">추가</text>
+            <rect x="288" y="403" width="48" height="32" rx="16" fill="none" stroke="#D9688E" stroke-width="2.4"/>
+            <image href="icon-192.png" x="172" y="438" width="56" height="56" clip-path="url(#clipAppIcon)"/>
+            <rect x="92" y="510" width="216" height="38" rx="11" fill="#FAF5F5" stroke="#E8DCDE"/>
+            <text x="200" y="535" text-anchor="middle" font-size="15.5" font-weight="700" fill="#36252A">여행 이야기</text>
+          </svg>
+        </div>
+        <p class="step-desc">공유 창에서 <span class="hl">홈 화면에 추가</span>를 누르고, 미피 아이콘과 ‘여행 이야기’ 이름을 확인한 뒤 <span class="hl">추가</span>를 누르면 끝!</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============================ 갤럭시 ============================ -->
+  <section class="panel" id="panel-galaxy" role="tabpanel" aria-labelledby="tab-galaxy" data-device="galaxy" hidden>
+    <div class="panel-top"><h2>갤럭시</h2><span class="os-pill">Chrome</span></div>
+    <p class="panel-sub">Chrome으로 열고 → 오른쪽 위 ⋮ → 앱 설치</p>
+    <ol class="steps">
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">1</span><h3>Chrome으로 열기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 460" role="img" aria-label="Chrome 주소창에 실제 주소가 보이는 갤럭시 화면 그림">
+            <rect x="46" y="4" width="308" height="440" rx="34" fill="#2C2326"/>
+            <rect x="54" y="12" width="292" height="424" rx="27" fill="#FFF7EE"/>
+            <circle cx="200" cy="28" r="5.5" fill="#1C1C1E"/>
+            <text x="72" y="44" font-size="14" font-weight="700" fill="#36252A">9:41</text>
+            <g fill="#36252A">
+              <rect x="286" y="38" width="3.2" height="4" rx="1"/>
+              <rect x="291" y="36" width="3.2" height="6" rx="1"/>
+              <rect x="295.8" y="34" width="3.2" height="8" rx="1"/>
+              <rect x="300.6" y="32" width="3.2" height="10" rx="1"/>
+            </g>
+            <rect x="309" y="31" width="23" height="11" rx="3.2" fill="none" stroke="#36252A" stroke-width="1.4"/>
+            <rect x="311.4" y="33.4" width="14" height="6.2" rx="1.6" fill="#36252A"/>
+            <rect x="333" y="35" width="2" height="3" rx="1" fill="#36252A"/>
+            <!-- Chrome omnibox + toolbar -->
+            <rect x="66" y="58" width="200" height="40" rx="20" fill="#F2EEF0" stroke="#E6DCDC"/>
+            <use href="#ico-lock" x="76" y="69" width="18" height="18" color="#36252A"/>
+            <text x="98" y="83" font-size="11.5" font-weight="600" fill="#36252A" textLength="158" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-vegas-trip</text>
+            <rect x="274" y="64" width="28" height="28" rx="7" fill="none" stroke="#36252A" stroke-width="2"/>
+            <text x="288" y="83" text-anchor="middle" font-size="11.5" font-weight="700" fill="#36252A">12</text>
+            <use href="#ico-dots-v" x="316" y="64" width="22" height="22" color="#36252A"/>
+            <!-- callout -->
+            <rect x="126" y="112" width="148" height="30" rx="15" fill="#D9688E"/>
+            <path d="M193 112l14 0-7-9z" fill="#D9688E"/>
+            <text x="200" y="133" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">주소창 확인</text>
+            <!-- app preview -->
+            <image href="icon-192.png" x="164" y="152" width="72" height="72" clip-path="url(#clipAppIcon)"/>
+            <text x="200" y="264" text-anchor="middle" font-size="22" font-weight="800" fill="#36252A">여행 이야기</text>
+            <g fill="none" stroke="#EAB5C5" stroke-width="1.8">
+              <circle cx="173" cy="286" r="5"/><circle cx="191" cy="286" r="5"/><circle cx="209" cy="286" r="5"/><circle cx="227" cy="286" r="5"/>
+            </g>
+            <circle cx="173" cy="286" r="5" fill="#EAB5C5"/>
+            <text x="200" y="312" text-anchor="middle" font-size="12.5" fill="#9A8480">친구에게 받은 비밀번호 4자리</text>
+            <rect x="118" y="328" width="164" height="38" rx="19" fill="#FFFFFF" stroke="#EFE3E6"/>
+            <text x="200" y="353" text-anchor="middle" font-size="13.5" font-weight="700" fill="#B39A95">비밀번호 입력</text>
+            <rect x="150" y="424" width="100" height="4.4" rx="2.2" fill="#36252A"/>
+          </svg>
+        </div>
+        <p class="step-desc">Chrome 주소창에 <span class="hl">hain793793.github.io/la-vegas-trip</span> 이 그대로 보이면 성공!</p>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">2</span><h3>오른쪽 위 세로 점 3개(⋮) 누르기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 196" role="img" aria-label="Chrome 오른쪽 위 세로 점 세 개 메뉴 버튼을 분홍 링으로 강조한 그림">
+            <rect x="12" y="6" width="376" height="184" rx="32" fill="#2C2326"/>
+            <rect x="21" y="14" width="358" height="168" rx="24" fill="#FFF7EE"/>
+            <circle cx="200" cy="26" r="5" fill="#1C1C1E"/>
+            <text x="42" y="43" font-size="14" font-weight="700" fill="#36252A">9:41</text>
+            <g fill="#36252A">
+              <rect x="300" y="35" width="3.2" height="4" rx="1"/>
+              <rect x="304.8" y="33" width="3.2" height="6" rx="1"/>
+              <rect x="309.6" y="31" width="3.2" height="8" rx="1"/>
+              <rect x="314.4" y="29" width="3.2" height="10" rx="1"/>
+            </g>
+            <rect x="322" y="28" width="22" height="11" rx="3" fill="none" stroke="#36252A" stroke-width="1.4"/>
+            <rect x="324.2" y="30.2" width="14" height="6.2" rx="1.6" fill="#36252A"/>
+            <rect x="347" y="32" width="2" height="3" rx="1" fill="#36252A"/>
+            <!-- Chrome omnibox -->
+            <rect x="30" y="56" width="244" height="44" rx="22" fill="#F2EEF0" stroke="#E4DADC"/>
+            <use href="#ico-lock" x="42" y="69" width="18" height="18" color="#36252A"/>
+            <text x="68" y="84" font-size="13.2" font-weight="600" fill="#36252A" textLength="198" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-vegas-trip</text>
+            <rect x="282" y="63" width="32" height="30" rx="7" fill="none" stroke="#36252A" stroke-width="2"/>
+            <text x="298" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="#36252A">12</text>
+            <!-- highlighted ⋮ -->
+            <circle cx="348" cy="78" r="25" fill="#FFE9F0" stroke="#D9688E" stroke-width="2.6"/>
+            <use href="#ico-dots-v" x="336" y="66" width="24" height="24" color="#B8436A"/>
+            <!-- callout -->
+            <rect x="206" y="116" width="160" height="32" rx="16" fill="#D9688E"/>
+            <path d="M340 116h16l-8-14z" fill="#D9688E"/>
+            <text x="286" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">세로 점 3개 (⋮)</text>
+          </svg>
+        </div>
+        <p class="step-desc">Chrome 오른쪽 위에 있는 <b>⋮ 버튼</b>을 눌러!</p>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">3</span><h3>‘앱 설치’ → ‘설치’ 누르기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 592" role="img" aria-label="Chrome 메뉴의 앱 설치 항목과, 미피 아이콘이 보이는 설치 확인 창을 그린 그림">
+            <!-- Chrome menu -->
+            <rect x="16" y="8" width="368" height="292" rx="24" fill="#FFFFFF" stroke="#E9DDE0"/>
+            <rect x="180" y="20" width="40" height="4.5" rx="2.2" fill="#DDD1D4"/>
+            <use href="#ico-plus-square" x="40" y="39" width="22" height="22" color="#36252A"/>
+            <text x="72" y="56" font-size="15" font-weight="500" fill="#36252A">새 탭</text>
+            <use href="#ico-incognito" x="40" y="75" width="22" height="22" color="#36252A"/>
+            <text x="72" y="92" font-size="15" font-weight="500" fill="#36252A">새 시크릿 탭</text>
+            <use href="#ico-download" x="40" y="111" width="22" height="22" color="#36252A"/>
+            <text x="72" y="128" font-size="15" font-weight="500" fill="#36252A">다운로드</text>
+            <use href="#ico-star" x="40" y="147" width="22" height="22" color="#36252A"/>
+            <text x="72" y="164" font-size="15" font-weight="500" fill="#36252A">북마크</text>
+            <use href="#ico-clock" x="40" y="183" width="22" height="22" color="#36252A"/>
+            <text x="72" y="200" font-size="15" font-weight="500" fill="#36252A">방문 기록</text>
+            <!-- highlighted row: 앱 설치 -->
+            <rect x="26" y="213" width="348" height="34" rx="12" fill="#FFE9F0" stroke="#D9688E" stroke-width="2"/>
+            <use href="#ico-install-mobile" x="40" y="219" width="22" height="22" color="#B8436A"/>
+            <text x="72" y="236" font-size="15" font-weight="800" fill="#B8436A">앱 설치</text>
+            <use href="#ico-addhome" x="40" y="255" width="22" height="22" color="#36252A"/>
+            <text x="72" y="272" font-size="15" font-weight="500" fill="#36252A">홈 화면에 추가</text>
+            <!-- arrow -->
+            <path d="M200 306v22M188 321l12 12 12-12" fill="none" stroke="#D9688E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- install dialog -->
+            <rect x="44" y="350" width="312" height="226" rx="24" fill="#FFFFFF" stroke="#E9DDE0"/>
+            <text x="200" y="384" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A7470">앱 설치</text>
+            <image href="icon-192.png" x="172" y="396" width="56" height="56" clip-path="url(#clipAppIcon)"/>
+            <text x="200" y="478" text-anchor="middle" font-size="18.5" font-weight="800" fill="#36252A">여행 이야기</text>
+            <text x="200" y="500" text-anchor="middle" font-size="11.8" font-weight="500" fill="#8A7470" textLength="190" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-vegas-trip</text>
+            <rect x="104" y="520" width="88" height="40" rx="12" fill="#F7F2F3" stroke="#E5DBDD"/>
+            <text x="148" y="546" text-anchor="middle" font-size="15" font-weight="700" fill="#6B5652">취소</text>
+            <rect x="208" y="520" width="88" height="40" rx="12" fill="#D9688E"/>
+            <text x="252" y="546" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">설치</text>
+          </svg>
+        </div>
+        <p class="step-desc">메뉴에서 <span class="hl">앱 설치</span>(또는 ‘홈 화면에 추가’)를 누르고, 미피 아이콘과 ‘여행 이야기’를 확인한 뒤 <span class="hl">설치</span>를 누르면 끝!</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============================ 맥북 ============================ -->
+  <section class="panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac" data-device="mac" hidden>
+    <div class="panel-top"><h2>맥북</h2><span class="os-pill">Safari</span></div>
+    <p class="panel-sub">Safari로 열고 → 파일 → Dock에 추가…</p>
+    <ol class="steps">
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">1</span><h3>Safari로 열기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 300" role="img" aria-label="맥북 Safari 창 주소창에 실제 주소가 보이는 그림">
+            <rect x="10" y="10" width="380" height="278" rx="14" fill="#FFF7EE" stroke="#E2D7D9"/>
+            <path d="M24 10h352a14 14 0 0 1 14 14v40H10V24A14 14 0 0 1 24 10Z" fill="#F7F1F2"/>
+            <line x1="10" y1="64" x2="390" y2="64" stroke="#E6DBDD" stroke-width="1"/>
+            <circle cx="30" cy="30" r="5.5" fill="#FF5F57"/>
+            <circle cx="46" cy="30" r="5.5" fill="#FEBC2E"/>
+            <circle cx="62" cy="30" r="5.5" fill="#28C840"/>
+            <use href="#ico-sidebar" x="82" y="20" width="20" height="20" color="#7C635D"/>
+            <rect x="112" y="17" width="214" height="28" rx="9" fill="#FFFFFF" stroke="#E6DCDE"/>
+            <use href="#ico-lock" x="119" y="24" width="14" height="14" color="#7C635D"/>
+            <text x="138" y="36" font-size="11.8" font-weight="600" fill="#36252A" textLength="178" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-vegas-trip</text>
+            <use href="#ico-share" x="334" y="20" width="22" height="22" color="#7C635D"/>
+            <path d="M373 23v16M365 31h16" stroke="#7C635D" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- page preview -->
+            <image href="icon-192.png" x="174" y="90" width="52" height="52" clip-path="url(#clipAppIcon)"/>
+            <text x="200" y="170" text-anchor="middle" font-size="20" font-weight="800" fill="#36252A">여행 이야기</text>
+            <g fill="none" stroke="#EAB5C5" stroke-width="1.6">
+              <circle cx="173" cy="190" r="4"/><circle cx="191" cy="190" r="4"/><circle cx="209" cy="190" r="4"/><circle cx="227" cy="190" r="4"/>
+            </g>
+            <circle cx="173" cy="190" r="4" fill="#EAB5C5"/>
+            <text x="200" y="216" text-anchor="middle" font-size="11.5" fill="#9A8480">친구에게 받은 비밀번호 4자리</text>
+            <rect x="126" y="230" width="148" height="30" rx="15" fill="#FFFFFF" stroke="#EFE3E6"/>
+            <text x="200" y="250" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B39A95">비밀번호 입력</text>
+          </svg>
+        </div>
+        <p class="step-desc">Safari 주소창에 <span class="hl">hain793793.github.io/la-vegas-trip</span> 이 보이면 성공!</p>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">2</span><h3>메뉴 막대에서 ‘파일’ 누르기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 190" role="img" aria-label="맥 메뉴 막대의 Safari 파일 편집 보기 방문 기록 책갈피 윈도우 도움말 중 파일을 강조한 그림">
+            <rect x="6" y="8" width="388" height="42" rx="10" fill="#F2EDEE" stroke="#E4D9DB"/>
+            <text x="18" y="35" font-size="13" font-weight="800" fill="#36252A">Safari</text>
+            <rect x="58" y="17" width="38" height="25" rx="8" fill="#FFE1EA" stroke="#D9688E" stroke-width="1.6"/>
+            <text x="64" y="35" font-size="13" font-weight="800" fill="#B8436A">파일</text>
+            <text x="102" y="35" font-size="13" font-weight="600" fill="#36252A">편집</text>
+            <text x="136" y="35" font-size="13" font-weight="600" fill="#36252A">보기</text>
+            <text x="170" y="35" font-size="13" font-weight="600" fill="#36252A">방문 기록</text>
+            <text x="234" y="35" font-size="13" font-weight="600" fill="#36252A">책갈피</text>
+            <text x="281" y="35" font-size="13" font-weight="600" fill="#36252A">윈도우</text>
+            <text x="328" y="35" font-size="13" font-weight="600" fill="#36252A">도움말</text>
+            <!-- Safari window hint -->
+            <rect x="8" y="64" width="384" height="118" rx="12" fill="#FFF7EE" stroke="#E2D7D9"/>
+            <path d="M20 64h360a12 12 0 0 1 12 12v20H8V76A12 12 0 0 1 20 64Z" fill="#F7F1F2"/>
+            <line x1="8" y1="96" x2="392" y2="96" stroke="#E6DBDD" stroke-width="1"/>
+            <circle cx="26" cy="80" r="5" fill="#FF5F57"/>
+            <circle cx="42" cy="80" r="5" fill="#FEBC2E"/>
+            <circle cx="58" cy="80" r="5" fill="#28C840"/>
+            <rect x="86" y="70" width="250" height="20" rx="6" fill="#FFFFFF" stroke="#E6DCDE"/>
+            <use href="#ico-lock" x="91" y="74" width="12" height="12" color="#7C635D"/>
+            <text x="108" y="84" font-size="11" font-weight="600" fill="#36252A" textLength="216" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-vegas-trip</text>
+            <image href="icon-192.png" x="180" y="106" width="40" height="40" clip-path="url(#clipAppIcon)"/>
+            <text x="200" y="164" text-anchor="middle" font-size="14" font-weight="800" fill="#36252A">여행 이야기</text>
+          </svg>
+        </div>
+        <p class="step-desc">화면 맨 위 메뉴 막대에서 <span class="hl">파일</span>을 눌러!</p>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">3</span><h3>‘Dock에 추가…’ → Dock의 미피 아이콘</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 528" role="img" aria-label="Safari 파일 메뉴의 Dock에 추가 항목과, Finder와 Safari 옆에 미피 여행 이야기 아이콘이 생긴 Dock 그림">
+            <!-- File dropdown -->
+            <rect x="20" y="8" width="360" height="346" rx="14" fill="#FFFFFF" stroke="#E2D7D9"/>
+            <text x="40" y="42" font-size="14" font-weight="500" fill="#36252A">새 윈도우</text>
+            <text x="40" y="72" font-size="14" font-weight="500" fill="#36252A">새 개인정보 보호 윈도우</text>
+            <text x="40" y="102" font-size="14" font-weight="500" fill="#36252A">새 탭</text>
+            <text x="40" y="132" font-size="14" font-weight="500" fill="#36252A">새 탭 그룹</text>
+            <line x1="30" y1="148" x2="370" y2="148" stroke="#EFE4E6"/>
+            <text x="40" y="174" font-size="14" font-weight="500" fill="#36252A">페이지 저장…</text>
+            <text x="40" y="204" font-size="14" font-weight="500" fill="#36252A">파일 열기…</text>
+            <line x1="30" y1="220" x2="370" y2="220" stroke="#EFE4E6"/>
+            <text x="40" y="246" font-size="14" font-weight="500" fill="#36252A">공유</text>
+            <line x1="30" y1="260" x2="370" y2="260" stroke="#EFE4E6"/>
+            <!-- highlighted: Dock에 추가… -->
+            <rect x="30" y="270" width="340" height="32" rx="8" fill="#FFE1EA" stroke="#D9688E" stroke-width="2"/>
+            <text x="44" y="291" font-size="14" font-weight="800" fill="#B8436A">Dock에 추가…</text>
+            <line x1="30" y1="310" x2="370" y2="310" stroke="#EFE4E6"/>
+            <text x="40" y="334" font-size="14" font-weight="500" fill="#36252A">윈도우 닫기</text>
+            <!-- arrow -->
+            <path d="M200 360v22M188 371l12 12 12-12" fill="none" stroke="#D9688E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- macOS Dock -->
+            <rect x="22" y="402" width="356" height="116" rx="28" fill="#F4EFF0" stroke="#E2D7D9"/>
+            <use href="#ico-finder" x="38" y="414" width="56" height="56"/>
+            <use href="#ico-safari" x="106" y="414" width="56" height="56"/>
+            <rect x="168" y="408" width="68" height="68" rx="19" fill="none" stroke="#D9688E" stroke-width="2.6"/>
+            <image href="icon-192.png" x="174" y="414" width="56" height="56" clip-path="url(#clipAppIcon)"/>
+            <circle cx="202" cy="484" r="2.8" fill="#36252A"/>
+            <text x="202" y="505" text-anchor="middle" font-size="11" font-weight="700" fill="#B8436A">여행 이야기</text>
+            <line x1="248" y1="416" x2="248" y2="472" stroke="#D9CDCF" stroke-width="1.5"/>
+            <use href="#ico-trash" x="272" y="416" width="54" height="54"/>
+          </svg>
+        </div>
+        <p class="step-desc">파일 메뉴에서 <span class="hl">Dock에 추가…</span>를 누르고, ‘추가’를 누르면 Dock에 <b>여행 이야기</b> 미피 아이콘이 생겨!</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============================ 윈도우 ============================ -->
+  <section class="panel" id="panel-windows" role="tabpanel" aria-labelledby="tab-windows" data-device="windows" hidden>
+    <div class="panel-top"><h2>윈도우</h2><span class="os-pill">Chrome · Edge</span></div>
+    <p class="panel-sub">주소창 오른쪽 설치 아이콘 → 설치</p>
+    <ol class="steps">
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">1</span><h3>Chrome이나 Edge로 열기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 300" role="img" aria-label="브라우저 창 주소창에 실제 주소가 보이는 그림">
+            <rect x="8" y="8" width="384" height="284" rx="12" fill="#FFF7EE" stroke="#E2D7D9"/>
+            <path d="M20 8h360a12 12 0 0 1 12 12v24H8V20A12 12 0 0 1 20 8Z" fill="#F3EEEF"/>
+            <rect x="16" y="14" width="150" height="30" rx="8" fill="#FFFFFF"/>
+            <image href="icon-192.png" x="26" y="21" width="16" height="16" clip-path="url(#clipAppIcon)"/>
+            <text x="48" y="34" font-size="11.5" font-weight="700" fill="#36252A">여행 이야기</text>
+            <path d="M150 25l8 8M158 25l-8 8" stroke="#7C635D" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M176 29h12M182 23v12" stroke="#6B5652" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M338 29h11" stroke="#6B5652" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="358" y="24" width="10" height="10" rx="1.5" fill="none" stroke="#6B5652" stroke-width="1.5"/>
+            <path d="M377 24l9 9M386 24l-9 9" stroke="#6B5652" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- toolbar -->
+            <rect x="8" y="44" width="384" height="40" fill="#FFFFFF"/>
+            <line x1="8" y1="44" x2="392" y2="44" stroke="#E5DBDD"/>
+            <line x1="8" y1="84" x2="392" y2="84" stroke="#E5DBDD"/>
+            <use href="#ico-chev-left" x="20" y="53" width="22" height="22" color="#36252A"/>
+            <use href="#ico-chev-right" x="46" y="53" width="22" height="22" color="#C9B7B3"/>
+            <use href="#ico-refresh" x="72" y="53" width="22" height="22" color="#36252A"/>
+            <rect x="102" y="50" width="246" height="30" rx="15" fill="#F4F0F1" stroke="#E4DADC"/>
+            <use href="#ico-lock" x="112" y="58" width="14" height="14" color="#36252A"/>
+            <text x="132" y="69" font-size="11.8" font-weight="600" fill="#36252A" textLength="160" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-vegas-trip</text>
+            <use href="#ico-install-desktop" x="304" y="53" width="17" height="17" color="#36252A"/>
+            <use href="#ico-star" x="326" y="56" width="18" height="18" color="#36252A"/>
+            <circle cx="366" cy="65" r="9" fill="#FFD6E2" stroke="#F2C2D2"/>
+            <circle cx="366" cy="62" r="3.2" fill="#B8436A"/>
+            <path d="M360 71c1.5-3 4-4.5 6-4.5s4.5 1.5 6 4.5Z" fill="#B8436A"/>
+            <!-- page preview -->
+            <image href="icon-192.png" x="175" y="104" width="50" height="50" clip-path="url(#clipAppIcon)"/>
+            <text x="200" y="182" text-anchor="middle" font-size="18" font-weight="800" fill="#36252A">여행 이야기</text>
+            <g fill="none" stroke="#EAB5C5" stroke-width="1.6">
+              <circle cx="173" cy="200" r="4"/><circle cx="191" cy="200" r="4"/><circle cx="209" cy="200" r="4"/><circle cx="227" cy="200" r="4"/>
+            </g>
+            <circle cx="173" cy="200" r="4" fill="#EAB5C5"/>
+            <text x="200" y="226" text-anchor="middle" font-size="11.5" fill="#9A8480">친구에게 받은 비밀번호 4자리</text>
+          </svg>
+        </div>
+        <p class="step-desc">Chrome이나 Edge 주소창에 <span class="hl">hain793793.github.io/la-vegas-trip</span> 이 보이면 성공!</p>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">2</span><h3>주소창 오른쪽 설치 아이콘 누르기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 140" role="img" aria-label="주소창 오른쪽 끝의 모니터와 아래 화살표 모양 설치 아이콘을 분홍 링으로 강조한 그림">
+            <rect x="8" y="8" width="384" height="80" rx="16" fill="#FFFFFF" stroke="#E2D7D9"/>
+            <use href="#ico-chev-left" x="20" y="36" width="24" height="24" color="#36252A"/>
+            <use href="#ico-chev-right" x="46" y="36" width="24" height="24" color="#C9B7B3"/>
+            <use href="#ico-refresh" x="72" y="36" width="24" height="24" color="#36252A"/>
+            <rect x="104" y="24" width="278" height="48" rx="24" fill="#F4F0F1" stroke="#E4DADC"/>
+            <use href="#ico-lock" x="118" y="39" width="18" height="18" color="#36252A"/>
+            <text x="144" y="54" font-size="14.2" font-weight="600" fill="#36252A" textLength="148" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-vegas-trip</text>
+            <circle cx="329" cy="48" r="23" fill="#FFE9F0" stroke="#D9688E" stroke-width="2.6"/>
+            <use href="#ico-install-desktop" x="318" y="37" width="22" height="22" color="#B8436A"/>
+            <use href="#ico-star" x="356" y="39" width="19" height="19" color="#36252A"/>
+            <!-- callout -->
+            <rect x="246" y="98" width="148" height="32" rx="16" fill="#D9688E"/>
+            <path d="M320 98l14 0-7-16z" fill="#D9688E"/>
+            <text x="320" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">설치 아이콘</text>
+          </svg>
+        </div>
+        <p class="step-desc">주소창 오른쪽 끝의 <b>모니터 + 아래 화살표</b> 모양 설치 아이콘을 눌러!</p>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">3</span><h3>‘설치’ 누르기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 352" role="img" aria-label="미피 아이콘과 여행 이야기 이름, 설치 버튼이 있는 설치 확인 창 그림">
+            <rect x="8" y="8" width="384" height="336" rx="16" fill="#FBF3EC"/>
+            <rect x="44" y="34" width="312" height="292" rx="22" fill="#FFFFFF" stroke="#E2D7D9"/>
+            <text x="200" y="76" text-anchor="middle" font-size="17" font-weight="800" fill="#36252A">앱 설치</text>
+            <image href="icon-192.png" x="166" y="94" width="68" height="68" clip-path="url(#clipAppIcon)"/>
+            <text x="200" y="194" text-anchor="middle" font-size="19" font-weight="800" fill="#36252A">여행 이야기</text>
+            <text x="200" y="218" text-anchor="middle" font-size="12" font-weight="500" fill="#8A7470" textLength="186" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-vegas-trip</text>
+            <rect x="104" y="252" width="88" height="42" rx="13" fill="#F7F2F3" stroke="#E5DBDD"/>
+            <text x="148" y="279" text-anchor="middle" font-size="15" font-weight="700" fill="#6B5652">취소</text>
+            <rect x="208" y="252" width="88" height="42" rx="13" fill="#D9688E"/>
+            <text x="252" y="279" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">설치</text>
+          </svg>
+        </div>
+        <p class="step-desc">‘여행 이야기’와 미피 아이콘을 확인하고 <span class="hl">설치</span>를 누르면 끝!</p>
+      </li>
+    </ol>
+  </section>
+
+  <p class="foot-pill">비밀번호는 초대한 친구에게 받아 입력 · 처음 열면 이름 적고 시작!</p>
+  <p class="foot-note">여행 이야기 · hain793793.github.io/la-vegas-trip</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var APP_URL = 'https://hain793793.github.io/la-vegas-trip/';
+  var DEVICES = ['iphone', 'galaxy', 'mac', 'windows'];
+
+  function detectDevice() {
+    var ua = navigator.userAgent || '';
+    var touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    if (/iPhone|iPad|iPod/.test(ua) || touchMac) return 'iphone';
+    if (/Android/.test(ua)) return 'galaxy';
+    if (/Macintosh|Mac OS X/.test(ua)) return 'mac';
+    if (/Windows/i.test(ua)) return 'windows';
+    return 'iphone';
+  }
+
+  function selectDevice(id, updateHash) {
+    if (DEVICES.indexOf(id) === -1) id = 'iphone';
+    DEVICES.forEach(function (d) {
+      var tab = document.getElementById('tab-' + d);
+      var panel = document.getElementById('panel-' + d);
+      var on = d === id;
+      if (tab) {
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+      }
+      if (panel) panel.hidden = !on;
+    });
+    if (updateHash) {
+      try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    }
+  }
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function (tab, idx) {
+    tab.addEventListener('click', function () {
+      selectDevice(tab.dataset.device, true);
+    });
+    tab.addEventListener('keydown', function (e) {
+      var step = 0;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') step = 1;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') step = -1;
+      else return;
+      e.preventDefault();
+      var next = tabs[(idx + step + tabs.length) % tabs.length];
+      if (next) { selectDevice(next.dataset.device, true); next.focus(); }
+    });
+  });
+
+  var initial = String(location.hash || '').replace('#', '');
+  if (DEVICES.indexOf(initial) === -1) initial = detectDevice();
+  selectDevice(initial, false);
+
+  /* ---- 주소 복사 ---- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) {
+      return false;
+    }
+  }
+  function copyUrl() {
+    function finish(ok) {
+      showToast(ok ? '주소를 복사했어!' : '복사가 안 됐어. 주소를 길게 눌러 복사해 줘');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(APP_URL).then(function () { finish(true); }, function () { finish(legacyCopy(APP_URL)); });
+    } else {
+      finish(legacyCopy(APP_URL));
+    }
+  }
+  var copyBtn = document.getElementById('copyUrlBtn');
+  if (copyBtn) copyBtn.addEventListener('click', copyUrl);
+})();
+</script>
+</body>
+</html>
