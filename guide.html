@@ -205,7 +205,34 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
 /* ---------- v14.0 (#8674): Android/Galaxy + beforeinstallprompt → ultra-clean 1-tap install screen ---------- */
 .direct-only { display: none; }
 .direct-title { margin: 8px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
-body.is-android-direct-install .hero { padding-top: 34px; }
+/* v14.0: 1탭 화면은 뷰포트 정중앙(세로·가로 dead-center) — .page 가 화면 높이를 채우고 flex 로 히어로 블록 하나만 중앙 정렬, 링크는 하단 고정이라 중심이 밀리지 않음 */
+body.is-android-direct-install .page {
+  min-height: 100dvh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+body.is-android-direct-install .hero {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  margin: 0;
+}
+body.is-android-direct-install .foot-skip {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  margin: 0;
+  text-align: center;
+  z-index: 5;
+}
 body.is-android-direct-install .direct-only { display: block; }
 body.is-android-direct-install .eyebrow,
 body.is-android-direct-install .hero h1,
