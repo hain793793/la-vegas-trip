@@ -370,6 +370,58 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
   color: var(--lk-soft);
 }
 
+/* ---- v14.0: Google로 방장 바로 입장 (subtle pastel button below the keypad) ---- */
+.gquick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 16px 0 0;
+  width: 100%;
+}
+.gquick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  max-width: 266px;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 16px;
+  border: 1.5px solid #F1D7DF;
+  background: #FFFBF5;
+  color: #6F5A5F;
+  font-family: var(--lk-font-ko);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(235, 185, 200, 0.12);
+  transition: background 0.12s ease, transform 0.1s ease;
+}
+.gquick-btn:active { background: #FFF0F5; transform: scale(0.98); }
+.gquick-btn:disabled { opacity: 0.55; cursor: default; }
+.gquick-g { width: 18px; height: 18px; display: block; flex: none; }
+.gquick-msg {
+  margin: 8px 4px 0;
+  min-height: 16px;
+  max-width: 280px;
+  font-family: var(--lk-font-ko);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #C4A6B2;
+  text-align: center;
+  word-break: keep-all;
+}
+.gquick-msg.err { color: var(--lk-pink-deep); font-weight: 700; }
+.gquick-msg.ok { color: #2F7D5B; font-weight: 700; }
+.gquick-safari { margin: 6px 0 0; font-size: 11.5px; color: var(--lk-muted); text-align: center; }
+.gquick-safari a { color: var(--lk-pink-deep); font-weight: 700; }
+.gquick-safari[hidden] { display: none; }
+@media (max-height: 760px) {
+  .gquick { margin-top: 12px; }
+  .gquick-btn { min-height: 42px; font-size: 13.5px; }
+}
+
 .lock.loading .keypad { opacity: 0.45; pointer-events: none; }
 .lock.loading .dot.filled { animation: lockPulse 0.9s ease-in-out infinite; }
 @keyframes lockPulse {
@@ -720,6 +772,21 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
       </button>
     </div>
 
+    <!-- v14.0: Google로 방장 바로 입장 — 허용된 방장 Google 계정으로 확인되면 방장 모드로 바로 연다 -->
+    <div class="gquick" id="gquick">
+      <button type="button" class="gquick-btn" id="masterQuickBtn">
+        <svg class="gquick-g" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>Google로 방장 바로 입장</span>
+      </button>
+      <p class="gquick-msg" id="masterQuickMsg" role="status" aria-live="polite"></p>
+      <p class="gquick-safari" id="masterQuickSafari" hidden>안 열리면? iOS 홈 화면 앱에서는 팝업이 막힐 수 있어 → <a href="https://hain793793.github.io/la-vegas-trip/" target="_blank" rel="noopener noreferrer">Safari에서 열기</a></p>
+    </div>
+
     <label class="remember" for="rememberDevice">
       <input type="checkbox" id="rememberDevice" checked>
       <span class="remember-box" aria-hidden="true">
@@ -942,6 +1009,410 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
     } catch (e) { return null; }
   }
 
+  /* =====================================================================
+     v14.0 — Google로 방장 바로 입장 (lock screen)
+     - 버튼 한 번: Firebase Google 로그인 → 허용된 방장 계정(sha256 해시로만 비교) 확인
+       → 이 기기에 캐시해 둔 '복호화된 방장 세션' 또는 기억해 둔 PIN으로 방장 모드 바로 열기.
+     - payload-master.bin은 비밀번호로 암호화되어 있어 PIN 없이 복호화할 수 없다 →
+       방장 모드로 한 번 들어간 기기에서만 캐시가 생기고, 그 전에는 정직하게 PIN을 한 번
+       입력해 달라고 안내한다. (PIN·이메일 원문은 공개 코드에 절대 넣지 않는다!)
+     - Google로 확인된 방장 = 혜인 → trip.members의 '혜인'(hyein)으로 자동 바인딩
+       (localStorage viewer·기기 프로필) → 이후 환영/전화번호 모달이 뜨지 않는다.
+     ===================================================================== */
+  var MASTER_QUICK_CFG = {
+    apiKey: 'AIzaSyB6DBtJVQokw-ICr_i3Sm0-PjLODWgdqQU',
+    authDomain: 'travel-story-ddb8c.firebaseapp.com',
+    databaseURL: 'https://travel-story-ddb8c-default-rtdb.firebaseio.com',
+    projectId: 'travel-story-ddb8c',
+    storageBucket: 'travel-story-ddb8c.firebasestorage.app',
+    messagingSenderId: '891034167181',
+    appId: '1:891034167181:web:4880c406100ac5ea493fc4'
+  };
+  var MASTER_QUICK_SDK = 'https://www.gstatic.com/firebasejs/10.12.5/';
+  var MASTER_ALLOWED_SHA256 = 'a0182b808a48eacf99201560f2edc52cec8cf65eec69227c4ff4d6db38f71231';
+  var MASTER_CACHE_KEY = 'pwa_master_cache_v1';
+  var MASTER_BIND_ID = 'hyein';
+  var MASTER_BIND_NAME = '혜인';
+  var MASTER_QUICK_MS = 15000;
+  var MQ_PENDING_KEY = 'yeohaeng_quick_master_pending';
+  var MQ_REDIRECT_KEY = 'yeohaeng_quick_master_redirect_at';
+  var MQ_REDIRECT_FAIL_KEY = 'yeohaeng_quick_master_redirect_failed_at';
+  var MQ_TTL_MS = 120000;
+  var MQ_BLOCK_MS = 600000;
+
+  var mqBtn = document.getElementById('masterQuickBtn');
+  var mqMsg = document.getElementById('masterQuickMsg');
+  var mqSafari = document.getElementById('masterQuickSafari');
+  var mqAuth = null;
+  var mqReady = false;
+  var mqBusy = false;
+  var mqReadyPromise = null;
+  var mqAttempt = 0;
+
+  function mqSetMsg(text, kind) {
+    if (!mqMsg) return;
+    mqMsg.textContent = text || '';
+    mqMsg.classList.toggle('err', kind === 'err');
+    mqMsg.classList.toggle('ok', kind === 'ok');
+  }
+  function mqSha256Hex(str) {
+    return crypto.subtle.digest('SHA-256', enc.encode(str)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    });
+  }
+  function mqIsIos() {
+    try {
+      var ua = String(navigator.userAgent || '');
+      if (/iPad|iPhone|iPod/.test(ua)) return true;
+      if (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1) return true;
+    } catch (e) {}
+    return false;
+  }
+  function mqReadTime(key) {
+    var best = 0;
+    [window.sessionStorage, window.localStorage].forEach(function (st) {
+      try {
+        if (!st) return;
+        var raw = st.getItem(key);
+        if (raw == null || raw === '') return;
+        var t = Number(raw);
+        if (isFinite(t) && t > best) best = t;
+      } catch (e) {}
+    });
+    return best;
+  }
+  function mqWriteTime(key) {
+    var v = String(Date.now());
+    try { window.sessionStorage.setItem(key, v); } catch (e) {}
+    try { window.localStorage.setItem(key, v); } catch (e) {}
+  }
+  function mqRemoveKey(key) {
+    try { window.sessionStorage.removeItem(key); } catch (e) {}
+    try { window.localStorage.removeItem(key); } catch (e) {}
+  }
+  function mqPending() {
+    var t = mqReadTime(MQ_PENDING_KEY);
+    return t > 0 && Date.now() - t <= MQ_TTL_MS;
+  }
+  function mqRedirectRecentlyFailed() {
+    var t = mqReadTime(MQ_REDIRECT_FAIL_KEY);
+    return t > 0 && Date.now() - t <= MQ_BLOCK_MS;
+  }
+  function mqLoadScript(url) {
+    return new Promise(function (resolve, reject) {
+      var prev = document.querySelector('script[data-firebase-sdk="' + url + '"]');
+      if (prev && prev.getAttribute('data-loaded') === '1') { resolve(); return; }
+      var s = document.createElement('script');
+      s.src = url;
+      s.async = true;
+      s.setAttribute('data-firebase-sdk', url);
+      s.onload = function () { s.setAttribute('data-loaded', '1'); resolve(); };
+      s.onerror = function () { reject(new Error('firebase-sdk-load-failed')); };
+      document.head.appendChild(s);
+    });
+  }
+  function mqLoadSdk() {
+    if (window.firebase && window.firebase.auth) return Promise.resolve();
+    return mqLoadScript(MASTER_QUICK_SDK + 'firebase-app-compat.js')
+      .then(function () { return mqLoadScript(MASTER_QUICK_SDK + 'firebase-auth-compat.js'); })
+      .then(function () {
+        if (!window.firebase || !window.firebase.auth) throw new Error('firebase-sdk-missing');
+      });
+  }
+  function mqEnsureAuth() {
+    if (mqAuth) return mqAuth;
+    if (!window.firebase.apps || !window.firebase.apps.length) window.firebase.initializeApp(MASTER_QUICK_CFG);
+    mqAuth = window.firebase.auth();
+    return mqAuth;
+  }
+  function mqWithTimeout(promise, ms, code) {
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        var err = new Error(code || 'timeout');
+        err.code = code || 'timeout';
+        reject(err);
+      }, ms);
+      Promise.resolve(promise).then(function (v) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(v);
+      }, function (e) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        reject(e);
+      });
+    });
+  }
+  /* preload while the lock screen sits open, so the click can call signInWithPopup SYNCHRONOUSLY */
+  function mqPreloadAuth() {
+    if (mqReady) return Promise.resolve(true);
+    if (mqReadyPromise) return mqReadyPromise;
+    mqReadyPromise = mqWithTimeout(mqLoadSdk(), MASTER_QUICK_MS, 'sdk-timeout')
+      .then(function () {
+        var auth = mqEnsureAuth();
+        var P = window.firebase.auth.Auth && window.firebase.auth.Auth.Persistence;
+        if (P && auth.setPersistence) {
+          return mqWithTimeout(auth.setPersistence(P.LOCAL), MASTER_QUICK_MS, 'persist-timeout').then(function () {}, function () {});
+        }
+      })
+      .then(function () { mqReady = true; mqReadyPromise = null; return true; })
+      .catch(function () { mqReady = false; mqReadyPromise = null; return false; });
+    return mqReadyPromise;
+  }
+  /* quick deterministic signatures so a cached session is only trusted for the exact same ciphertext */
+  function mqFnvStr(s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0; }
+    return ('0000000' + h.toString(16)).slice(-8) + ':' + s.length;
+  }
+  function mqFnvBytes(u8) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < u8.length; i++) { h ^= u8[i]; h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0; }
+    return ('0000000' + h.toString(16)).slice(-8) + ':' + u8.length;
+  }
+  function mqOverrideStr() {
+    try { return localStorage.getItem(ENC_PREFIX + 'master') || ''; } catch (e) { return ''; }
+  }
+  function readMasterCache() {
+    try {
+      var raw = localStorage.getItem(MASTER_CACHE_KEY);
+      var obj = raw ? JSON.parse(raw) : null;
+      if (obj && obj.v === 1 && obj.payload && obj.payload.kind === 'master') return obj;
+    } catch (e) {}
+    return null;
+  }
+  function storeMasterCache(payload, source, sig) {
+    try { localStorage.setItem(MASTER_CACHE_KEY, JSON.stringify({ v: 1, source: source, sig: sig, at: Date.now(), payload: payload })); } catch (e) {}
+  }
+  /* app.js calls this when the master PIN blob is re-encrypted (PIN change) so the cache stays valid */
+  window.__pwaMasterCacheUpdate = function (payload, b64) {
+    try {
+      if (payload && payload.kind === 'master' && typeof b64 === 'string' && b64) storeMasterCache(payload, 'override', mqFnvStr(b64));
+    } catch (e) {}
+  };
+  /* v14 — the Google-verified master IS 혜인: bind viewer + device profile to member hyein, never prompt welcome */
+  function bindMasterIdentity(payload) {
+    var binds = [];
+    function ensureMember(members) {
+      var hit = null;
+      members.forEach(function (m) { if (!hit && m && String(m.id) === MASTER_BIND_ID) hit = m; });
+      if (!hit) members.forEach(function (m) { if (!hit && m && m.name === MASTER_BIND_NAME) hit = m; });
+      if (!hit) {
+        hit = { id: MASTER_BIND_ID, name: MASTER_BIND_NAME, role: '나', emoji: '🎀', color: '#FFE3EC', canEdit: true, phoneKR: '', phoneUS: '', memo: '', bank: { bank: '', account: '', holder: MASTER_BIND_NAME } };
+        members.unshift(hit);
+      }
+      if (!hit.name) hit.name = MASTER_BIND_NAME;
+      return hit;
+    }
+    ((payload && payload.trips) || []).forEach(function (t) {
+      if (!t || !t.id) return;
+      if (!Array.isArray(t.members)) t.members = [];
+      var hit = ensureMember(t.members);
+      binds.push([String(t.id), String(hit.id)]);
+    });
+    if (!binds.length) return;
+    try {
+      var st = JSON.parse(localStorage.getItem('pwa_v2_state') || 'null');
+      if (st && typeof st === 'object') {
+        st.viewers = st.viewers || {};
+        st.trips = st.trips || {};
+        binds.forEach(function (b) {
+          st.viewers[b[0]] = b[1];
+          var tr = st.trips[b[0]];
+          if (tr) {
+            if (!Array.isArray(tr.members)) tr.members = [];
+            ensureMember(tr.members);
+          }
+        });
+        localStorage.setItem('pwa_v2_state', JSON.stringify(st));
+      }
+    } catch (e) {}
+    binds.forEach(function (b) { try { localStorage.setItem('yeohaeng_my_member_' + b[0], b[1]); } catch (e) {} });
+  }
+  function mqRevealSafariHelp() {
+    if (mqSafari) mqSafari.hidden = false;
+  }
+  /* Google verified → mount master mode without typing any PIN (cached session / remembered PIN) */
+  function mqEnterMaster() {
+    mqSetMsg('방장 모드 여는 중...', '');
+    var overrideB64 = mqOverrideStr();
+    var cached = readMasterCache();
+    function mountMaster(payload, source, sig) {
+      storeMasterCache(payload, source, sig);
+      bindMasterIdentity(payload);
+      window.__pwaMasterQuickVerified = true;
+      payload.unlockPin = '';
+      lockScreen.classList.remove('loading');
+      mountApp(payload);
+      mqSetMsg('', '');
+    }
+    function tryCache() {
+      if (!cached || !cached.payload || cached.payload.kind !== 'master') return Promise.resolve(false);
+      if (cached.source === 'override') {
+        if (overrideB64 && cached.sig === mqFnvStr(overrideB64)) { mountMaster(cached.payload, 'override', cached.sig); return Promise.resolve(true); }
+        return Promise.resolve(false);
+      }
+      if (cached.source === 'shipped') {
+        return loadFiles().then(function (files) {
+          var sig = mqFnvBytes(files.master);
+          if (cached.sig === sig) { mountMaster(cached.payload, 'shipped', sig); return true; }
+          return false;
+        }, function () { return false; });
+      }
+      return Promise.resolve(false);
+    }
+    function tryRemembered() {
+      var rp = readRememberedPin();
+      if (!rp) return Promise.resolve(false);
+      var p = (overrideB64 ? decryptBlob(b64ToBytes(overrideB64), rp) : loadFiles().then(function (f) { return decryptBlob(f.master, rp); }))
+        .catch(function () { return null; });
+      return p.then(function (payload) {
+        if (payload && payload.kind === 'master') {
+          if (overrideB64) { mountMaster(payload, 'override', mqFnvStr(overrideB64)); return true; }
+          return loadFiles().then(function (f) { mountMaster(payload, 'shipped', mqFnvBytes(f.master)); return true; }, function () { return false; });
+        }
+        return false;
+      });
+    }
+    return tryCache().then(function (done) {
+      if (done) return;
+      return tryRemembered().then(function (done2) {
+        if (done2) return;
+        mqSetMsg('이 기기엔 아직 방장 세션이 없어! 방장 비밀번호로 한 번만 열어 두면, 다음부터는 이 Google 버튼으로 바로 입장할 수 있어.', 'err');
+      });
+    });
+  }
+  function mqFinishSignIn(user) {
+    var email = user && user.email ? String(user.email).trim().toLowerCase() : '';
+    if (!email) {
+      try { if (mqAuth) mqAuth.signOut(); } catch (e) {}
+      mqSetMsg('허용된 방장 계정이 아니에요! (다른 Google 계정으로 로그인됨)', 'err');
+      return;
+    }
+    mqSha256Hex(email).then(function (hex) {
+      if (hex !== MASTER_ALLOWED_SHA256) {
+        try { if (mqAuth) mqAuth.signOut(); } catch (e) {}
+        mqSetMsg('허용된 방장 계정이 아니에요! (다른 Google 계정으로 로그인됨)', 'err');
+        return;
+      }
+      mqEnterMaster();
+    }, function () {
+      mqSetMsg('Google 확인에 실패했어! 다시 눌러 줘', 'err');
+    });
+  }
+  function mqHandleAuthError(err, provider) {
+    var code = err && err.code ? String(err.code) : '';
+    if ((code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment')
+        && !mqIsIos() && !mqRedirectRecentlyFailed()) {
+      /* desktop only: one redirect attempt, timestamped (never on iOS — Safari ITP loses the result) */
+      mqWriteTime(MQ_PENDING_KEY);
+      mqWriteTime(MQ_REDIRECT_KEY);
+      mqSetMsg('Google 화면으로 이동하는 중...', '');
+      mqWithTimeout(mqAuth.signInWithRedirect(provider), MASTER_QUICK_MS, 'redirect-timeout')
+        .catch(function () {
+          mqRemoveKey(MQ_PENDING_KEY);
+          mqRemoveKey(MQ_REDIRECT_KEY);
+          mqWriteTime(MQ_REDIRECT_FAIL_KEY);
+          mqSetMsg('Google 인증을 불러오지 못했어! 인터넷 확인 후 다시 눌러 줘', 'err');
+          mqRevealSafariHelp();
+        });
+      return;
+    }
+    mqRemoveKey(MQ_PENDING_KEY);
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+      mqSetMsg('Google 로그인이 취소됐어! 다시 눌러 줘', 'err');
+    } else if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+      mqSetMsg('팝업이 차단됐어! Safari 설정 → 팝업 차단을 끄거나 아래 Safari 안내로 열어 줘', 'err');
+      mqRevealSafariHelp();
+    } else if (code === 'auth/unauthorized-domain') {
+      mqSetMsg('이 사이트 주소가 Firebase 승인 도메인에 없어! (auth/unauthorized-domain)', 'err');
+    } else {
+      mqSetMsg('Google 인증을 불러오지 못했어! 인터넷 확인 후 다시 눌러 줘' + (code ? ' (' + code + ')' : ''), 'err');
+      mqRevealSafariHelp();
+    }
+  }
+  function mqClick() {
+    if (mqBusy || busy || gateOpen) return;
+    if (!mqReady) {
+      mqSetMsg('Google 인증을 준비 중이야! 잠깐 뒤에 다시 눌러 줘', '');
+      mqPreloadAuth();
+      return;
+    }
+    var provider = new window.firebase.auth.GoogleAuthProvider();
+    try { provider.setCustomParameters({ prompt: 'select_account' }); } catch (e) {}
+    mqBusy = true;
+    mqSetMsg('Google 계정으로 확인하는 중...', '');
+    if (mqBtn) mqBtn.disabled = true;
+    mqRemoveKey(MQ_PENDING_KEY);
+    mqWriteTime(MQ_PENDING_KEY);
+    var attempt = ++mqAttempt;
+    var settled = false;
+    var timer = setTimeout(function () {
+      if (settled || attempt !== mqAttempt) return;
+      settled = true;
+      mqBusy = false;
+      if (mqBtn) mqBtn.disabled = false;
+      mqRemoveKey(MQ_PENDING_KEY);
+      mqSetMsg('시간이 오래 걸렸어! 다시 눌러 보거나 아래 Safari 안내로 열어 줘', 'err');
+      mqRevealSafariHelp();
+    }, MASTER_QUICK_MS);
+    var popup;
+    try {
+      /* MUST stay synchronous inside the click handler — iOS Safari only keeps its user-gesture token this tick */
+      popup = mqAuth.signInWithPopup(provider);
+    } catch (err) {
+      clearTimeout(timer);
+      settled = true;
+      mqBusy = false;
+      if (mqBtn) mqBtn.disabled = false;
+      mqHandleAuthError(err, provider);
+      return;
+    }
+    Promise.resolve(popup).then(function (result) {
+      if (attempt !== mqAttempt) return;
+      if (settled) { if (result && result.user) mqFinishSignIn(result.user); return; }
+      settled = true;
+      clearTimeout(timer);
+      mqBusy = false;
+      if (mqBtn) mqBtn.disabled = false;
+      mqRemoveKey(MQ_PENDING_KEY);
+      mqFinishSignIn(result && result.user);
+    }, function (err) {
+      if (attempt !== mqAttempt) return;
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      mqBusy = false;
+      if (mqBtn) mqBtn.disabled = false;
+      mqHandleAuthError(err, provider);
+    });
+  }
+  /* a desktop redirect round-trip lands back here: read the redirect result, then continue */
+  function mqResumeRedirect() {
+    if (!mqPending() || !mqAuth) return;
+    mqWithTimeout(mqAuth.getRedirectResult(), MASTER_QUICK_MS, 'redirect-timeout')
+      .then(function (res) {
+        mqRemoveKey(MQ_PENDING_KEY);
+        mqRemoveKey(MQ_REDIRECT_KEY);
+        if (res && res.user) { mqFinishSignIn(res.user); return; }
+        mqWriteTime(MQ_REDIRECT_FAIL_KEY);
+        mqSetMsg('Safari 쿠키/팝업 설정 때문에 리다이렉트 인증이 돌아왔어. 다시 눌러 보거나 아래 Safari 안내로 열어 줘', 'err');
+        mqRevealSafariHelp();
+      }, function () {
+        mqRemoveKey(MQ_PENDING_KEY);
+        mqRemoveKey(MQ_REDIRECT_KEY);
+        mqWriteTime(MQ_REDIRECT_FAIL_KEY);
+        mqSetMsg('Google 인증을 불러오지 못했어! 인터넷 확인 후 다시 눌러 줘', 'err');
+        mqRevealSafariHelp();
+      });
+  }
+  if (mqBtn) mqBtn.addEventListener('click', mqClick);
+
   function loadBlob(name) {
     return fetch(name, { cache: 'no-cache' }).then(function (res) {
       if (!res.ok) throw new Error(name + ' http ' + res.status);
@@ -1014,6 +1485,7 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
   }
 
   function showLockAgain() {
+    window.__pwaMasterQuickVerified = false;
     if (typeof window.__pwaCleanup === 'function') {
       try { window.__pwaCleanup(); } catch (e) {}
     }
@@ -1119,6 +1591,12 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
         clearRememberedPin();
       }
       lockScreen.classList.remove('loading');
+      if (payload.kind === 'master') {
+        /* v14: remember the decrypted master session on THIS device only (so 「Google로 방장 바로 입장」
+           works next time without typing any PIN). Signature = exact ciphertext it came from. */
+        if (masterOverride) storeMasterCache(payload, 'override', mqFnvStr(mqOverrideStr()));
+        else if (files && files.master) storeMasterCache(payload, 'shipped', mqFnvBytes(files.master));
+      }
       mountApp(payload);
     }).catch(function (err) {
       if (err && err.name === 'DeletedError') {
@@ -1204,6 +1682,8 @@ button, a, label, .key, .remember-box { touch-action: manipulation; }
     if (!redirectToGuide()) gateOpen = showInstallGateIfNeeded(false); // fallback: compact gate card
   } else {
     gateOpen = showInstallGateIfNeeded(!!rememberedPin);
+    // v14: warm the lock-screen Google button only when the keypad is actually shown
+    mqPreloadAuth().then(function (ok) { if (ok) mqResumeRedirect(); });
   }
 
   // Auto-open on this device when the PIN was remembered on a previous unlock

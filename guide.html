@@ -73,7 +73,7 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
   display: block; margin-top: 2px; font-family: 'Plus Jakarta Sans', 'SUIT Variable', sans-serif;
   font-size: 12.5px; font-weight: 600; color: var(--muted); word-break: break-all;
 }
-.appcard-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.appcard-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   height: 44px; border-radius: 14px; border: 1px solid transparent; font: inherit;
@@ -170,6 +170,55 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
   text-decoration: underline; text-underline-offset: 2px;
 }
 .foot-skip a:active { color: var(--pink-deep); }
+
+/* ---------- v14.0 one-tap install hero (beforeinstallprompt) ---------- */
+.install-hero { margin: 14px 0 0; text-align: center; }
+.install-hero-btn {
+  width: 100%; min-height: 58px; padding: 0 18px; border: 0; border-radius: 20px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: #FFC7DA; color: #9E2F55; font: inherit; font-size: 18.5px; font-weight: 800;
+  letter-spacing: -0.02em; cursor: pointer; touch-action: manipulation;
+  box-shadow: 0 8px 20px rgba(217, 104, 142, 0.24), inset 0 0 0 1.5px #F5A9C2;
+}
+.install-hero-btn:active { transform: scale(0.98); background: #FFB9D1; }
+.install-hero-sub { margin: 7px 0 0; font-size: 13.5px; font-weight: 700; color: #B8436A; word-break: keep-all; }
+.install-done-banner {
+  margin: 12px 0 0; padding: 12px 14px; border-radius: 16px;
+  background: #DCF2E7; border: 1px solid #BFE8D2; color: #2F7D5B;
+  font-size: 14.5px; font-weight: 800; text-align: center; word-break: keep-all;
+}
+
+/* ---------- v14.0 auto-detect variant pills (iOS 26 / 이전 iOS · Chrome / 삼성 인터넷) ---------- */
+.panel [hidden], .install-hero[hidden], .install-done-banner[hidden] { display: none !important; }
+.panel-top { flex-wrap: wrap; }
+.variant-toggle {
+  margin-left: auto; display: inline-flex; gap: 3px; padding: 3px;
+  background: #FFFDF9; border: 1px solid var(--line); border-radius: 999px;
+}
+.variant-toggle button {
+  appearance: none; border: 0; background: transparent; border-radius: 999px;
+  padding: 4px 10px; min-height: 28px; font: inherit; font-size: 12px; font-weight: 700;
+  color: var(--muted); cursor: pointer; white-space: nowrap; touch-action: manipulation;
+}
+.variant-toggle button[aria-pressed="true"] { background: var(--pink-soft); color: var(--pink-deep); box-shadow: inset 0 0 0 1px #F3BCCE; }
+
+/* ---------- v14.0 (#8674): Android/Galaxy + beforeinstallprompt → ultra-clean 1-tap install screen ---------- */
+.direct-only { display: none; }
+.direct-title { margin: 8px 0 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+body.is-android-direct-install .hero { padding-top: 34px; }
+body.is-android-direct-install .direct-only { display: block; }
+body.is-android-direct-install .eyebrow,
+body.is-android-direct-install .hero h1,
+body.is-android-direct-install .lead,
+body.is-android-direct-install .appcard,
+body.is-android-direct-install .tabs,
+body.is-android-direct-install .panel,
+body.is-android-direct-install .foot-pill,
+body.is-android-direct-install .foot-note { display: none !important; }
+body.is-android-direct-install .brand-icon { width: 112px; height: 112px; }
+body.is-android-direct-install .install-hero { margin-top: 30px; }
+body.is-android-direct-install .install-hero-btn { min-height: 68px; font-size: 21.5px; border-radius: 24px; }
+body.is-android-direct-install .install-hero-sub { margin-top: 13px; font-size: 15px; }
 
 /* ---------- toast ---------- */
 .toast {
@@ -477,6 +526,7 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
     <p class="eyebrow">여행 이야기 · 설치 가이드북</p>
     <h1>홈 화면에 앱처럼<br>추가하는 방법</h1>
     <p class="lead">내 기기를 고르고, 그림 그대로만 따라 하면 돼!</p>
+    <p class="direct-title direct-only" id="directTitle">여행 이야기</p>
 
     <div class="appcard">
       <div class="appcard-main">
@@ -488,9 +538,15 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
       </div>
       <div class="appcard-actions">
         <button type="button" class="btn btn-main" id="copyUrlBtn">주소 복사</button>
-        <a class="btn btn-soft" id="openAppBtn" href="https://hain793793.github.io/la-vegas-trip/" target="_blank" rel="noopener">앱 바로 열기</a>
       </div>
     </div>
+
+    <!-- v14.0: 1탭 설치 히어로 버튼 — Android/Galaxy 에서 beforeinstallprompt 가 올 때만 나타난다 (없으면 숨김 유지) -->
+    <div class="install-hero" id="installHero" hidden>
+      <button type="button" class="install-hero-btn" id="installHeroBtn">✨ 여행 이야기 설치하기</button>
+      <p class="install-hero-sub" id="installHeroSub">버튼 한 번만 누르면 홈 화면에 바로 설치돼요!</p>
+    </div>
+    <div class="install-done-banner" id="installDoneBanner" role="status" aria-live="polite" hidden>설치 완료! 홈 화면의 미피 아이콘으로 열어 주세요 ✨</div>
   </header>
 
   <div class="tabs" role="tablist" aria-label="기기 선택">
@@ -502,9 +558,15 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
 
   <!-- ============================ 아이폰 ============================ -->
   <section class="panel" id="panel-iphone" role="tabpanel" aria-labelledby="tab-iphone" data-device="iphone" hidden>
-    <div class="panel-top"><h2>아이폰·아이패드</h2><span class="os-pill">Safari</span></div>
+    <div class="panel-top"><h2>아이폰·아이패드</h2><span class="os-pill" id="iphoneOsPill">Safari</span>
+      <div class="variant-toggle" id="iphoneToggle" role="group" aria-label="아이폰 iOS 버전 선택">
+        <button type="button" id="ipToggle26" data-ios-variant="26" aria-pressed="true">iOS 26</button>
+        <button type="button" id="ipToggleOld" data-ios-variant="old" aria-pressed="false">이전 iOS</button>
+      </div>
+    </div>
     <p class="panel-sub">Safari로 열고 → <svg class="inl-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-share"/></svg> 공유(아이폰 아래 가운데 · 아이패드 오른쪽 위) → 홈 화면에 추가</p>
-    <ol class="steps">
+    <p class="panel-sub" id="iphoneSubOld" hidden>Safari로 열고 → 아래 가운데 <svg class="inl-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-share"/></svg> 공유 → 홈 화면에 추가</p>
+    <ol class="steps" id="iphoneStepsShared">
 
       <li class="step">
         <div class="step-head"><span class="step-num">1</span><h3>카톡에서 열었다면 Safari로 열기</h3></div>
@@ -565,6 +627,10 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
         </div>
         <p class="step-desc">카톡에서 열었다면 오른쪽 아래 <b>공유 버튼</b><svg class="inl-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-share"/></svg> → <b>Safari로 열기</b>. Safari 주소창에 <span class="hl">hain793793.github.io/la-vegas-trip</span> 이 보이면 성공!</p>
       </li>
+    </ol>
+
+    <!-- v14.0 iOS 26 Safari: 주소창 왼쪽 ≡ → 공유 → 더 보기 → 홈 화면에 추가 -->
+    <ol class="steps" id="iphoneSteps26">
 
       <li class="step">
         <div class="step-head"><span class="step-num">2</span><h3>Safari ≡ → <svg class="inl-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-share"/></svg> 공유 누르기</h3></div>
@@ -703,13 +769,99 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
         <p class="step-desc">공유 창에서 오른쪽 아래 <span class="hl">더 보기</span>를 누르고 → <span class="hl">홈 화면에 추가</span> → ‘여행 이야기’와 미피 아이콘을 확인한 뒤 <span class="hl">추가</span>를 누르면 끝!<span class="step-note">아이패드: 오른쪽 위 공유 → 더 보기 → 홈 화면에 추가 · ‘웹 앱으로 열기’가 보이면 그걸 눌러도 돼!</span></p>
       </li>
     </ol>
+
+    <!-- v14.0 이전 iOS Safari: 아래 가운데 공유 → 홈 화면에 추가 -->
+    <ol class="steps" id="iphoneStepsOld" hidden>
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">2</span><h3>아래 가운데 <svg class="inl-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-share"/></svg> 공유 누르기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 402" role="img" aria-label="이전 iOS 아이폰 Safari — 아래 가운데 공유 버튼을 분홍 링과 [아래 가운데 공유] 말풍선으로 강조한 그림">
+            <rect x="112" y="8" width="176" height="386" rx="44" fill="#1E1719"/>
+            <rect x="117" y="13" width="166" height="376" rx="39" fill="#FFF7EE"/>
+            <rect x="184" y="22" width="32" height="10.5" rx="5.25" fill="#1C1C1E"/>
+            <text x="128" y="35" font-size="10.5" font-weight="700" fill="#36252A">9:41</text>
+            <g fill="#36252A">
+              <rect x="238" y="32.3" width="2.4" height="3.2" rx="0.8"/>
+              <rect x="242" y="31.1" width="2.4" height="4.4" rx="0.8"/>
+              <rect x="246" y="29.9" width="2.4" height="5.6" rx="0.8"/>
+              <rect x="250" y="28.7" width="2.4" height="6.8" rx="0.8"/>
+            </g>
+            <rect x="256" y="27.5" width="17" height="8" rx="2.4" fill="none" stroke="#36252A" stroke-width="1.1"/>
+            <rect x="258" y="29.3" width="10" height="4.4" rx="1.1" fill="#36252A"/>
+            <rect x="274" y="30" width="1.6" height="3" rx="0.8" fill="#36252A"/>
+            <use href="#mini-gate-iphone" x="128" y="52" width="144" height="106"/>
+            <!-- [아래 가운데 공유] bubble → bottom-center share -->
+            <rect x="140" y="262" width="120" height="38" rx="19" fill="#D9688E"/>
+            <polygon points="192,299 208,299 200,317" fill="#D9688E"/>
+            <text x="200" y="286.5" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">아래 가운데 공유</text>
+            <!-- iOS 18 Safari bottom toolbar: ← → 공유(가운데, highlighted) 북마크 tabs -->
+            <path d="M117 316 H283 V350 A39 39 0 0 1 244 389 H156 A39 39 0 0 1 117 350 Z" fill="#F4EFF1"/>
+            <line x1="117" y1="316" x2="283" y2="316" stroke="#E5DBDD"/>
+            <use href="#ico-chev-left" x="127" y="330" width="18" height="18" color="#36252A"/>
+            <use href="#ico-chev-right" x="158" y="330" width="18" height="18" color="#C9B7B3"/>
+            <circle cx="200" cy="339" r="17" fill="#FFE9F0" stroke="#D9688E" stroke-width="2.6"/>
+            <use href="#ico-share" x="190" y="329" width="20" height="20" color="#B8436A"/>
+            <use href="#ico-book" x="232" y="330" width="18" height="18" color="#36252A"/>
+            <use href="#ico-tabs" x="258" y="330" width="18" height="18" color="#36252A"/>
+            <rect x="176" y="374" width="48" height="3.6" rx="1.8" fill="#36252A"/>
+          </svg>
+        </div>
+        <p class="step-desc">Safari <b>아래 가운데</b>에 있는 <b><svg class="inl-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-share"/></svg> 공유 버튼</b>을 눌러!<span class="step-note">아이패드는 오른쪽 위 공유 버튼이야</span></p>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">3</span><h3>‘홈 화면에 추가’ → ‘추가’ 누르기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 548" role="img" aria-label="이전 iOS 공유 시트에서 홈 화면에 추가를 강조하고, 미피 아이콘이 보이는 추가 확인 창을 그린 그림">
+            <!-- 공유 시트 (직접 목록) -->
+            <rect x="14" y="8" width="372" height="300" rx="24" fill="#FFFFFF" stroke="#E9DDE0"/>
+            <image href="icon-192.png" x="28" y="20" width="34" height="34" clip-path="url(#clipAppIcon)"/>
+            <text x="72" y="34" font-size="13" font-weight="800" fill="#36252A">여행 이야기</text>
+            <text x="72" y="50" font-size="9.5" font-weight="500" fill="#8A7470">hain793793.github.io</text>
+            <line x1="28" y1="68" x2="372" y2="68" stroke="#EFE4E6"/>
+            <circle cx="46" cy="96" r="15" fill="#F2EEF0"/>
+            <use href="#ico-copy" x="38" y="88" width="16" height="16" color="#36252A"/>
+            <text x="74" y="101" font-size="13.5" font-weight="600" fill="#36252A">복사</text>
+            <circle cx="46" cy="132" r="15" fill="#F2EEF0"/>
+            <use href="#ico-bookmark" x="38" y="124" width="16" height="16" color="#36252A"/>
+            <text x="74" y="137" font-size="13.5" font-weight="600" fill="#36252A">북마크에 추가</text>
+            <!-- highlighted row: 홈 화면에 추가 -->
+            <rect x="26" y="160" width="348" height="44" rx="14" fill="#FFE9F0" stroke="#D9688E" stroke-width="2"/>
+            <use href="#ico-addhome" x="40" y="173" width="18" height="18" color="#B8436A"/>
+            <text x="68" y="188" font-size="14.5" font-weight="800" fill="#B8436A">홈 화면에 추가</text>
+            <circle cx="46" cy="234" r="15" fill="#F2EEF0"/>
+            <use href="#ico-glasses" x="38" y="226" width="16" height="16" color="#36252A"/>
+            <text x="74" y="239" font-size="13.5" font-weight="600" fill="#36252A">읽기 목록에 추가</text>
+            <text x="200" y="290" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8A7470">아래로 내리면 더 많은 항목이 보여!</text>
+            <!-- arrow -->
+            <path d="M200 316v22M188 328l12 12 12-12" fill="none" stroke="#D9688E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- 추가 confirm modal -->
+            <rect x="44" y="356" width="312" height="176" rx="26" fill="#FFFFFF" stroke="#E9DDE0"/>
+            <text x="74" y="392" font-size="16" fill="#0A84FF">취소</text>
+            <text x="326" y="392" text-anchor="end" font-size="16" font-weight="700" fill="#0A84FF">추가</text>
+            <rect x="288" y="371" width="48" height="32" rx="16" fill="none" stroke="#D9688E" stroke-width="2.4"/>
+            <image href="icon-192.png" x="172" y="408" width="56" height="56" clip-path="url(#clipAppIcon)"/>
+            <rect x="92" y="478" width="216" height="38" rx="11" fill="#FAF5F5" stroke="#E8DCDE"/>
+            <text x="200" y="503" text-anchor="middle" font-size="15.5" font-weight="700" fill="#36252A">여행 이야기</text>
+          </svg>
+        </div>
+        <p class="step-desc">공유 창에서 <span class="hl">홈 화면에 추가</span>를 누르고 → ‘여행 이야기’와 미피 아이콘을 확인한 뒤 <span class="hl">추가</span>를 누르면 끝!<span class="step-note">목록에 안 보이면 아래로 살짝 내려 봐 · 아이패드: 오른쪽 위 공유 → 홈 화면에 추가</span></p>
+      </li>
+    </ol>
   </section>
 
   <!-- ============================ 갤럭시 ============================ -->
   <section class="panel" id="panel-galaxy" role="tabpanel" aria-labelledby="tab-galaxy" data-device="galaxy" hidden>
-    <div class="panel-top"><h2>갤럭시·갤럭시 탭</h2><span class="os-pill">Chrome</span></div>
+    <div class="panel-top"><h2>갤럭시·갤럭시 탭</h2><span class="os-pill" id="galaxyOsPill">Chrome</span>
+      <div class="variant-toggle" id="galaxyToggle" role="group" aria-label="갤럭시 브라우저 선택">
+        <button type="button" id="galChromeBtn" data-galaxy-browser="chrome" aria-pressed="true">Chrome</button>
+        <button type="button" id="galSamsungBtn" data-galaxy-browser="samsung" aria-pressed="false">삼성 인터넷</button>
+      </div>
+    </div>
     <p class="panel-sub">Chrome으로 열고 → 오른쪽 아래 ⋮ → 앱 설치<span class="step-note">예전 버전은 오른쪽 위 ⋮일 수 있어!</span></p>
-    <ol class="steps">
+    <p class="panel-sub galaxy-sub-samsung" id="galaxySubSamsung" hidden>삼성 인터넷으로 열고 → 아래 ≡ → 현재 페이지 추가 → 홈 화면 → 추가</p>
+    <ol class="steps" id="galaxyStepsChrome">
 
       <li class="step">
         <div class="step-head"><span class="step-num">1</span><h3>Chrome으로 열기</h3></div>
@@ -800,7 +952,7 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
             <use href="#ico-dots-v" x="331" y="221.5" width="24" height="24" color="#B8436A"/>
           </svg>
         </div>
-        <p class="step-desc">Chrome <b>오른쪽 아래</b>에 있는 <b>⋮ 버튼</b>을 눌러! <span class="step-note">(주소창이 위에 있으면 오른쪽 위에 있을 수도 있어)</span></p>
+        <p class="step-desc">Chrome <b>오른쪽 아래</b>에 있는 <b>⋮ 버튼</b>을 눌러! <span class="step-note">주소창이 위/아래 위치에 따라 오른쪽 아래 ⋮ 또는 오른쪽 위 ⋮</span></p>
       </li>
 
       <li class="step">
@@ -843,7 +995,110 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
         <p class="step-desc">메뉴에서 <span class="hl">앱 설치</span>(또는 ‘설치 및 바로가기 만들기’ · ‘홈 화면에 추가’)를 누르고, 미피 아이콘과 ‘여행 이야기’를 확인한 뒤 <span class="hl">설치</span>를 누르면 끝!<span class="step-note">최신 Chrome은 메뉴에 ‘설치 및 바로가기 만들기’로 보이고 → ‘설치’를 누르면 돼!</span></p>
       </li>
     </ol>
-    <p class="panel-note">💡 삼성 인터넷(기본 앱)은 아래 ≡(또는 ⋮) → 현재 페이지 추가 → 홈 화면 → 추가</p>
+
+    <!-- v14.0 삼성 인터넷 (SamsungBrowser) 전용 3단계 -->
+    <ol class="steps" id="galaxyStepsSamsung" hidden>
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">1</span><h3>삼성 인터넷으로 열기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 250" role="img" aria-label="카카오톡 인앱 브라우저 메뉴의 다른 브라우저로 열기에서 삼성 인터넷을 고르는 그림">
+            <rect x="20" y="10" width="360" height="228" rx="24" fill="#FFFFFF" stroke="#E9DDE0"/>
+            <text x="46" y="42" font-size="12" font-weight="700" fill="#8A7470">카카오톡 안에서 열렸다면 ⋮ 메뉴</text>
+            <rect x="36" y="56" width="328" height="56" rx="16" fill="#FFE9F0" stroke="#D9688E" stroke-width="2"/>
+            <text x="56" y="81" font-size="14.5" font-weight="800" fill="#B8436A">다른 브라우저로 열기</text>
+            <text x="56" y="100" font-size="11.5" font-weight="600" fill="#8A7470">Chrome · Samsung Internet · Edge …</text>
+            <path d="M200 122v18M190 132l10 10 10-10" fill="none" stroke="#D9688E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="70" y="154" width="260" height="62" rx="18" fill="#FFFFFF" stroke="#D9688E" stroke-width="2"/>
+            <circle cx="200" cy="185" r="15" fill="#E8F3FF"/>
+            <text x="200" y="190" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3D6EA6">S</text>
+            <text x="224" y="190" font-size="15" font-weight="800" fill="#36252A">삼성 인터넷</text>
+          </svg>
+        </div>
+        <p class="step-desc">카톡에서 열렸다면 오른쪽 아래 <b>⋮</b> → <b>다른 브라우저로 열기</b> → <span class="hl">삼성 인터넷</span>을 눌러!</p>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">2</span><h3>아래 ≡ 메뉴 누르기</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 268" role="img" aria-label="삼성 인터넷 화면 그림 — 아래쪽 툴바 오른쪽에 있는 ≡ 메뉴 버튼을 분홍 링과 [아래 ≡ 메뉴] 말풍선으로 강조">
+            <rect x="12" y="6" width="376" height="256" rx="15" fill="#2C2326"/>
+            <rect x="21" y="14" width="358" height="240" rx="9" fill="#FFF7EE"/>
+            <circle cx="200" cy="25" r="4.2" fill="#1C1C1E"/>
+            <text x="42" y="43" font-size="14" font-weight="700" fill="#36252A">9:41</text>
+            <g fill="#36252A">
+              <rect x="300" y="35" width="3.2" height="4" rx="1"/>
+              <rect x="304.8" y="33" width="3.2" height="6" rx="1"/>
+              <rect x="309.6" y="31" width="3.2" height="8" rx="1"/>
+              <rect x="314.4" y="29" width="3.2" height="10" rx="1"/>
+            </g>
+            <rect x="322" y="28" width="22" height="11" rx="3" fill="none" stroke="#36252A" stroke-width="1.4"/>
+            <rect x="324.2" y="30.2" width="14" height="6.2" rx="1.6" fill="#36252A"/>
+            <rect x="347" y="32" width="2" height="3" rx="1" fill="#36252A"/>
+            <!-- Samsung Internet top address bar -->
+            <rect x="30" y="54" width="296" height="32" rx="16" fill="#F2EEF0" stroke="#E4DADC"/>
+            <use href="#ico-lock" x="42" y="62" width="16" height="16" color="#36252A"/>
+            <text x="66" y="74.5" font-size="12" font-weight="600" fill="#36252A" textLength="186" lengthAdjust="spacingAndGlyphs">hain793793.github.io/la-veg…</text>
+            <use href="#ico-refresh" x="292" y="62" width="16" height="16" color="#36252A"/>
+            <g fill="#36252A"><circle cx="349" cy="64" r="2.8"/><circle cx="349" cy="78" r="2.8"/><circle cx="362" cy="71" r="2.8"/></g>
+            <g stroke="#36252A" stroke-width="1.8">
+              <line x1="351.2" y1="65.3" x2="359.8" y2="69.7"/>
+              <line x1="351.2" y1="76.7" x2="359.8" y2="72.3"/>
+            </g>
+            <!-- page preview -->
+            <rect x="44" y="94" width="312" height="60" rx="16" fill="#FFFFFF" stroke="#F1E4E7"/>
+            <image href="icon-192.png" x="187" y="97" width="24" height="24" clip-path="url(#clipAppIcon)"/>
+            <text x="200" y="134" text-anchor="middle" font-size="9" font-weight="700" fill="#D9688E">여행 이야기 · 설치 가이드북</text>
+            <text x="200" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="#36252A">홈 화면에 앱처럼 추가하는 방법</text>
+            <!-- bubble -->
+            <rect x="248" y="162" width="126" height="32" rx="16" fill="#D9688E"/>
+            <polygon points="332,194 354,194 343,213" fill="#D9688E"/>
+            <text x="311" y="182.5" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">아래 ≡ 메뉴</text>
+            <!-- Samsung Internet bottom toolbar: ← → ⌂ [5] ≡(highlighted) -->
+            <path d="M21 213 H379 V245 A9 9 0 0 1 370 254 H30 A9 9 0 0 1 21 245 Z" fill="#F4EFF1"/>
+            <line x1="21" y1="213" x2="379" y2="213" stroke="#E5DBDD"/>
+            <use href="#ico-chev-left" x="44" y="224" width="20" height="20" color="#36252A"/>
+            <use href="#ico-chev-right" x="92" y="224" width="20" height="20" color="#C9B7B3"/>
+            <path d="M129 233.2 v-7.6 l11-9.3 11 9.3 v7.6 a1.7 1.7 0 0 1-1.7 1.7 H130.7 A1.7 1.7 0 0 1 129 233.2 Z" fill="none" stroke="#36252A" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+            <rect x="252" y="223.5" width="27" height="20" rx="5.5" fill="none" stroke="#36252A" stroke-width="1.8"/>
+            <text x="265.5" y="238" text-anchor="middle" font-size="11.5" font-weight="800" fill="#36252A">5</text>
+            <circle cx="343" cy="233.5" r="17" fill="#FFE9F0" stroke="#D9688E" stroke-width="2.6"/>
+            <path d="M332 227.5h22M332 233.5h22M332 239.5h22" stroke="#B8436A" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="step-desc">삼성 인터넷 <b>오른쪽 아래 ≡</b>(또는 ⋮) 메뉴를 눌러! <span class="step-note">최신 버전은 주소창 옆 ≡에 있을 수도 있어</span></p>
+      </li>
+
+      <li class="step">
+        <div class="step-head"><span class="step-num">3</span><h3>‘현재 페이지 추가’ → ‘홈 화면’ → ‘추가’</h3></div>
+        <div class="mock">
+          <svg viewBox="0 0 400 404" role="img" aria-label="삼성 인터넷 메뉴의 현재 페이지 추가를 강조하고, 홈 화면 → 추가 순서를 그린 그림">
+            <rect x="14" y="8" width="372" height="240" rx="24" fill="#FFFFFF" stroke="#E9DDE0"/>
+            <rect x="180" y="18" width="40" height="4.5" rx="2.2" fill="#DDD1D4"/>
+            <text x="46" y="48" font-size="12" font-weight="700" fill="#8A7470">삼성 인터넷 메뉴</text>
+            <text x="44" y="82" font-size="14" font-weight="500" fill="#36252A">북마크 추가하기</text>
+            <rect x="26" y="96" width="348" height="44" rx="14" fill="#FFE9F0" stroke="#D9688E" stroke-width="2"/>
+            <use href="#ico-addhome" x="40" y="109" width="18" height="18" color="#B8436A"/>
+            <text x="68" y="124" font-size="14.5" font-weight="800" fill="#B8436A">현재 페이지 추가</text>
+            <text x="44" y="170" font-size="14" font-weight="500" fill="#36252A">공유하기</text>
+            <text x="44" y="200" font-size="14" font-weight="500" fill="#36252A">다운로드</text>
+            <text x="44" y="230" font-size="14" font-weight="500" fill="#36252A">설정</text>
+            <path d="M200 256v20" fill="none" stroke="#D9688E" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M188 266l12 12 12-12" fill="none" stroke="#D9688E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="30" y="292" width="150" height="48" rx="24" fill="#FFE9F0" stroke="#D9688E" stroke-width="2"/>
+            <text x="105" y="322" text-anchor="middle" font-size="15" font-weight="800" fill="#B8436A">홈 화면</text>
+            <path d="M188 316h24M202 306l10 10-10 10" fill="none" stroke="#D9688E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="220" y="292" width="150" height="48" rx="24" fill="#D9688E"/>
+            <text x="295" y="322" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">추가</text>
+            <text x="200" y="378" text-anchor="middle" font-size="11" font-weight="600" fill="#8A7470">이름은 ‘여행 이야기’ 그대로 두고 추가를 누르면 끝!</text>
+          </svg>
+        </div>
+        <p class="step-desc">메뉴에서 <span class="hl">현재 페이지 추가</span>를 누르고 → <span class="hl">홈 화면</span> → <span class="hl">추가</span>를 누르면 끝!</p>
+      </li>
+    </ol>
+
+    <p class="panel-note galaxy-note-chrome">💡 삼성 인터넷(기본 앱)은 아래 ≡(또는 ⋮) → 현재 페이지 추가 → 홈 화면 → 추가</p>
+    <p class="panel-note galaxy-note-samsung" hidden>💡 Chrome으로 보고 싶으면 위에서 <b>Chrome</b>을 눌러!</p>
   </section>
 
   <!-- ============================ 맥북 ============================ -->
@@ -1092,6 +1347,111 @@ h1 { margin: 0; font-size: clamp(24px, 6.6vw, 33px); line-height: 1.28; letter-s
   var initial = String(location.hash || '').replace('#', '');
   if (DEVICES.indexOf(initial) === -1) initial = detectDevice();
   selectDevice(initial, false);
+
+  /* ---- v14.0 smart auto-detect: iOS 26 / 이전 iOS · Chrome / 삼성 인터넷 ---- */
+  function detectIosVariant() {
+    var ua = navigator.userAgent || '';
+    if (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) return '26'; // iPadOS desktop UA hides the OS number → default iOS 26
+    var m = ua.match(/(?:iPhone OS|CPU OS)\s+(\d+)[_.]/);
+    if (m) {
+      var major = parseInt(m[1], 10);
+      if (major > 0 && major < 26) return 'old';
+    }
+    return '26';
+  }
+  function detectGalaxyBrowser() {
+    return /SamsungBrowser/i.test(navigator.userAgent || '') ? 'samsung' : 'chrome';
+  }
+  function applyIosVariant(v) {
+    var variant = v === 'old' ? 'old' : '26';
+    var setHidden = function (id, hide) { var el = document.getElementById(id); if (el) el.hidden = !!hide; };
+    setHidden('iphoneSteps26', variant !== '26');
+    setHidden('iphoneStepsOld', variant !== 'old');
+    setHidden('iphoneSubOld', variant !== 'old');
+    var sub26 = document.querySelector('#panel-iphone .panel-sub:not(#iphoneSubOld)');
+    if (sub26) sub26.hidden = variant !== '26';
+    var b26 = document.getElementById('ipToggle26');
+    var bold = document.getElementById('ipToggleOld');
+    if (b26) b26.setAttribute('aria-pressed', variant === '26' ? 'true' : 'false');
+    if (bold) bold.setAttribute('aria-pressed', variant === 'old' ? 'true' : 'false');
+    var pill = document.getElementById('iphoneOsPill');
+    if (pill) pill.textContent = variant === 'old' ? '이전 iOS' : 'iOS 26';
+    return variant;
+  }
+  function applyGalaxyBrowser(v) {
+    var br = v === 'samsung' ? 'samsung' : 'chrome';
+    var setHidden = function (id, hide) { var el = document.getElementById(id); if (el) el.hidden = !!hide; };
+    setHidden('galaxyStepsChrome', br !== 'chrome');
+    setHidden('galaxyStepsSamsung', br !== 'samsung');
+    setHidden('galaxySubSamsung', br !== 'samsung');
+    var chSub = document.querySelector('#panel-galaxy .panel-sub:not(#galaxySubSamsung)');
+    if (chSub) chSub.hidden = br !== 'chrome';
+    var noteCh = document.querySelector('#panel-galaxy .galaxy-note-chrome');
+    var noteSa = document.querySelector('#panel-galaxy .galaxy-note-samsung');
+    if (noteCh) noteCh.hidden = br !== 'chrome';
+    if (noteSa) noteSa.hidden = br !== 'samsung';
+    var bc = document.getElementById('galChromeBtn');
+    var bs = document.getElementById('galSamsungBtn');
+    if (bc) bc.setAttribute('aria-pressed', br === 'chrome' ? 'true' : 'false');
+    if (bs) bs.setAttribute('aria-pressed', br === 'samsung' ? 'true' : 'false');
+    var pill = document.getElementById('galaxyOsPill');
+    if (pill) pill.textContent = br === 'samsung' ? '삼성 인터넷' : 'Chrome';
+    return br;
+  }
+  var iphoneToggle = document.getElementById('iphoneToggle');
+  if (iphoneToggle) iphoneToggle.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-ios-variant]') : null;
+    if (b) applyIosVariant(b.dataset.iosVariant);
+  });
+  var galaxyToggle = document.getElementById('galaxyToggle');
+  if (galaxyToggle) galaxyToggle.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-galaxy-browser]') : null;
+    if (b) applyGalaxyBrowser(b.dataset.galaxyBrowser);
+  });
+  applyIosVariant(detectIosVariant());
+  applyGalaxyBrowser(detectGalaxyBrowser());
+
+  /* ---- v14.0 one-tap install hero (beforeinstallprompt) — Android/Galaxy 전용 (#8658) ---- */
+  var IS_ANDROID_DEVICE = /Android/i.test(navigator.userAgent || '');
+  var deferredInstallPrompt = null;
+  var installHero = document.getElementById('installHero');
+  var installHeroBtn = document.getElementById('installHeroBtn');
+  var installHeroSub = document.getElementById('installHeroSub');
+  var installDoneBanner = document.getElementById('installDoneBanner');
+  function showInstalledBanner() {
+    if (installHero) installHero.hidden = true;
+    if (installDoneBanner) installDoneBanner.hidden = false;
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    /* v14.0 (#8658): 1탭 설치 히어로는 Android/Galaxy 기기에서만 보여 준다 (Windows/Mac/iOS 에서는 숨김 유지) */
+    if (!IS_ANDROID_DEVICE) return;
+    if (e && e.preventDefault) e.preventDefault();
+    deferredInstallPrompt = e;
+    /* v14.0 (#8674): 1탭 설치가 바로 되는 기기 → 탭·그림 가이드 다 숨기고 '미피 아이콘 + 여행 이야기 + 설치 버튼'만 */
+    document.body.classList.add('is-android-direct-install');
+    if (installHero) installHero.hidden = false;
+  });
+  if (installHeroBtn) installHeroBtn.addEventListener('click', function () {
+    var dp = deferredInstallPrompt;
+    if (!dp || typeof dp.prompt !== 'function') return;
+    deferredInstallPrompt = null;
+    try { dp.prompt(); } catch (e) {}
+    var choice = null;
+    try { choice = dp.userChoice; } catch (e) {}
+    if (choice && typeof choice.then === 'function') {
+      choice.then(function (res) {
+        var outcome = res && res.outcome ? String(res.outcome) : '';
+        if (outcome === 'accepted') { showInstalledBanner(); return; }
+        if (installHero) installHero.hidden = true;
+        /* dismissed → back to the normal 4-tab picture guide as a fallback */
+        document.body.classList.remove('is-android-direct-install');
+        if (installHeroSub) installHeroSub.textContent = '괜찮아! 아래 그림 그대로 따라 하면 돼';
+      }, function () {});
+    } else if (choice && typeof choice.catch === 'function') {
+      choice.catch(function () {});
+    }
+  });
+  window.addEventListener('appinstalled', function () { showInstalledBanner(); });
 
   /* ---- 주소 복사 ---- */
   var toastEl = document.getElementById('toast');
